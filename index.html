@@ -1,0 +1,2597 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شَلّة جيمز - ألعاب جماعية بدون إنترنت</title>
+    <style>
+        /* =========================================================
+           تصميم مستقل 100% بدون إنترنت (Offline Pure CSS)
+           ========================================================= */
+        :root {
+            --bg-dark: #090d16;
+            --bg-card: rgba(17, 24, 39, 0.88);
+            --border-subtle: rgba(148, 163, 184, 0.18);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --indigo: #6366f1;
+            --violet: #8b5cf6;
+            --pink: #ec4899;
+            --emerald: #10b981;
+            --amber: #f59e0b;
+            --rose: #f43f5e;
+            --sky: #0ea5e9;
+            --cyan: #06b6d4;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background-color: var(--bg-dark);
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.18), transparent 42%),
+                radial-gradient(circle at 85% 20%, rgba(236, 72, 153, 0.15), transparent 40%),
+                radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.12), transparent 45%);
+            color: var(--text-main);
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", Tahoma, sans-serif;
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .glass-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-subtle);
+            border-radius: 22px;
+            box-shadow: 0 18px 40px -15px rgba(0, 0, 0, 0.65);
+        }
+
+        .btn-3d {
+            transition: transform 0.12s ease, filter 0.15s ease, box-shadow 0.15s ease;
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+        }
+
+        .btn-3d:hover {
+            filter: brightness(1.06);
+        }
+
+        .btn-3d:active {
+            transform: translateY(2px) scale(0.985);
+        }
+
+        .fade-in {
+            animation: fadeIn 0.28s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.45); }
+            50% { box-shadow: 0 0 24px 4px rgba(139, 92, 246, 0.28); }
+        }
+
+        .pulse-glow {
+            animation: pulseGlow 2.2s infinite;
+        }
+
+        @keyframes bombShake {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(-6deg) scale(1.04); }
+            75% { transform: rotate(6deg) scale(1.04); }
+        }
+
+        .bomb-shake {
+            animation: bombShake 0.22s infinite;
+        }
+
+        /* أدوات مساعدة للتنسيق بدون الاعتماد على مكتبات خارجية */
+        .flex { display: flex; }
+        .inline-flex { display: inline-flex; }
+        .grid { display: grid; }
+        .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+        .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .flex-col { flex-direction: column; }
+        .flex-wrap { flex-wrap: wrap; }
+        .items-center { align-items: center; }
+        .items-start { align-items: flex-start; }
+        .justify-center { justify-content: center; }
+        .justify-between { justify-content: space-between; }
+        .gap-1 { gap: 4px; }
+        .gap-1-5 { gap: 6px; }
+        .gap-2 { gap: 8px; }
+        .gap-2-5 { gap: 10px; }
+        .gap-3 { gap: 12px; }
+        .gap-3-5 { gap: 14px; }
+        .gap-4 { gap: 16px; }
+        .space-y-1-5 > * + * { margin-top: 6px; }
+        .space-y-2 > * + * { margin-top: 8px; }
+        .p-3 { padding: 12px; }
+        .p-3-5 { padding: 14px; }
+        .p-4 { padding: 16px; }
+        .p-5 { padding: 20px; }
+        .p-6 { padding: 24px; }
+        .px-2 { padding-left: 8px; padding-right: 8px; }
+        .px-2-5 { padding-left: 10px; padding-right: 10px; }
+        .px-3 { padding-left: 12px; padding-right: 12px; }
+        .px-4 { padding-left: 16px; padding-right: 16px; }
+        .px-5 { padding-left: 20px; padding-right: 20px; }
+        .py-0-5 { padding-top: 2px; padding-bottom: 2px; }
+        .py-1 { padding-top: 4px; padding-bottom: 4px; }
+        .py-1-5 { padding-top: 6px; padding-bottom: 6px; }
+        .py-2 { padding-top: 8px; padding-bottom: 8px; }
+        .py-2-5 { padding-top: 10px; padding-bottom: 10px; }
+        .py-3 { padding-top: 12px; padding-bottom: 12px; }
+        .py-3-5 { padding-top: 14px; padding-bottom: 14px; }
+        .pt-2 { padding-top: 8px; }
+        .pt-3 { padding-top: 12px; }
+
+        .m-0 { margin: 0; }
+        .mb-1 { margin-bottom: 4px; }
+        .mb-1-5 { margin-bottom: 6px; }
+        .mb-2 { margin-bottom: 8px; }
+        .mb-3 { margin-bottom: 12px; }
+        .mb-4 { margin-bottom: 16px; }
+        .mb-5 { margin-bottom: 20px; }
+        .mt-1 { margin-top: 4px; }
+        .mt-2 { margin-top: 8px; }
+        .mt-3 { margin-top: 12px; }
+        .mt-4 { margin-top: 16px; }
+
+        .w-full { width: 100%; }
+        .text-center { text-align: center; }
+        .text-right { text-align: right; }
+
+        .rounded-lg { border-radius: 10px; }
+        .rounded-xl { border-radius: 14px; }
+        .rounded-2xl { border-radius: 20px; }
+        .rounded-full { border-radius: 9999px; }
+
+        .text-xs { font-size: 12px; }
+        .text-sm { font-size: 14px; }
+        .text-base { font-size: 16px; }
+        .text-lg { font-size: 18px; }
+        .text-xl { font-size: 20px; }
+        .text-2xl { font-size: 24px; }
+        .text-3xl { font-size: 30px; }
+        .text-4xl { font-size: 36px; }
+
+        .font-bold { font-weight: 700; }
+        .font-extrabold { font-weight: 800; }
+        .font-black { font-weight: 900; }
+
+        .text-white { color: #ffffff; }
+        .text-slate-200 { color: #e2e8f0; }
+        .text-slate-300 { color: #cbd5e1; }
+        .text-slate-400 { color: #94a3b8; }
+        .text-indigo-200 { color: #c7d2fe; }
+        .text-indigo-300 { color: #a5b4fc; }
+        .text-emerald-200 { color: #a7f3d0; }
+        .text-emerald-300 { color: #6ee7b7; }
+        .text-amber-200 { color: #fde68a; }
+        .text-amber-300 { color: #fcd34d; }
+        .text-rose-200 { color: #fecdd3; }
+        .text-rose-300 { color: #fda4af; }
+        .text-sky-200 { color: #bae6fd; }
+        .text-sky-300 { color: #7dd3fc; }
+        .text-cyan-200 { color: #a5f3fc; }
+        .text-cyan-300 { color: #67e8f9; }
+        .text-orange-200 { color: #fed7aa; }
+        .text-orange-300 { color: #fdba74; }
+
+        .bg-slate-900 { background-color: #0f172a; }
+        .bg-slate-800 { background-color: #1e293b; }
+        .bg-indigo-600 { background: linear-gradient(135deg, #4f46e5, #7c3aed); color: #fff; }
+        .bg-emerald-600 { background: linear-gradient(135deg, #059669, #0d9488); color: #fff; }
+        .bg-amber-500 { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; }
+        .bg-rose-600 { background: linear-gradient(135deg, #e11d48, #db2777); color: #fff; }
+        .bg-sky-600 { background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; }
+        .bg-cyan-600 { background: linear-gradient(135deg, #0891b2, #0284c7); color: #fff; }
+
+        .border { border: 1px solid rgba(148, 163, 184, 0.22); }
+        .border-t { border-top: 1px solid rgba(148, 163, 184, 0.22); }
+
+        .gradient-title {
+            background: linear-gradient(90deg, #818cf8, #c084fc, #f472b6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            background: rgba(15, 23, 42, 0.92);
+            border: 1px solid rgba(148, 163, 184, 0.28);
+            color: #ffffff;
+            border-radius: 14px;
+            padding: 12px 14px;
+            font-size: 15px;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input[type="text"]:focus {
+            border-color: #818cf8;
+        }
+
+        @media (min-width: 640px) {
+            .sm\:grid-cols-2 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .sm\:text-4xl {
+                font-size: 36px;
+            }
+        }
+
+        /* تنبيه منبثق بدل alert() */
+        #toastBox {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(120px);
+            background: #1e293b;
+            color: #fff;
+            border: 1px solid rgba(129, 140, 248, 0.45);
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            z-index: 9999;
+            opacity: 0;
+            transition: transform 0.25s ease, opacity 0.25s ease;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+            max-width: 90vw;
+            text-align: center;
+        }
+
+        #toastBox.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* نافذة تأكيد داخلية بدل confirm() */
+        #confirmModal {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.78);
+            backdrop-filter: blur(4px);
+            z-index: 9998;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        /* شريط عداد النقاط العلوي داخل كل لعبة */
+        #topScoreStrip {
+            background: rgba(15, 23, 42, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(251, 191, 36, 0.28);
+            border-radius: 18px;
+            padding: 10px 12px;
+            margin-bottom: 14px;
+            box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.65);
+        }
+
+        .score-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: rgba(30, 41, 59, 0.9);
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            font-size: 12px;
+            font-weight: 800;
+            color: #f8fafc;
+            transition: transform 0.18s ease, border-color 0.18s ease;
+        }
+
+        .score-pill.leader {
+            border-color: rgba(251, 191, 36, 0.65);
+            background: rgba(120, 53, 15, 0.35);
+            color: #fde68a;
+        }
+
+        .score-pill-val {
+            background: rgba(245, 158, 11, 0.22);
+            color: #fcd34d;
+            padding: 1px 7px;
+            border-radius: 999px;
+            font-weight: 900;
+        }
+    </style>
+</head>
+<body>
+    <!-- تنبيه منبثق -->
+    <div id="toastBox"></div>
+
+    <!-- نافذة تأكيد داخلية -->
+    <div id="confirmModal" class="hidden">
+        <div class="glass-card p-5 w-full text-center" style="max-width: 380px;">
+            <div id="confirmIcon" class="text-3xl mb-2">⚠️</div>
+            <h3 id="confirmTitle" class="text-lg font-black text-white m-0 mb-2">تأكيد الإجراء</h3>
+            <p id="confirmMessage" class="text-sm text-slate-300 m-0 mb-4">هل أنت متأكد؟</p>
+            <div class="grid grid-cols-2 gap-2-5">
+                <button id="confirmYesBtn" class="btn-3d bg-rose-600 py-2-5 px-4 rounded-xl font-extrabold text-sm">نعم، متأكد</button>
+                <button id="confirmNoBtn" class="btn-3d bg-slate-800 border py-2-5 px-4 rounded-xl font-extrabold text-sm text-slate-200">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <!-- الهيدر العلوي -->
+        <header class="flex items-center justify-between mb-5 pt-2">
+            <div>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold mb-1-5" style="background: rgba(99,102,241,0.16); border: 1px solid rgba(129,140,248,0.35); color: #c7d2fe;">
+                    <span>⚡ بدون إنترنت 100%</span>
+                    <span>•</span>
+                    <span>من 2 إلى 8 لاعبين</span>
+                </div>
+                <h1 class="text-3xl sm:text-4xl font-black m-0 gradient-title">شَلّة جيمز</h1>
+                <p class="text-xs text-slate-400 m-0 mt-1">جلسة ألعاب جماعية — مرر الهاتف والعب مع شلتك</p>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button id="soundToggleBtn" onclick="toggleSound()" class="btn-3d glass-card px-3 py-2-5 rounded-xl text-sm font-bold text-slate-200" title="تشغيل أو كتم الصوت">
+                    🔊 <span id="soundLabel">الصوت</span>
+                </button>
+                <button id="homeBtn" onclick="goHome()" class="btn-3d glass-card px-3 py-2-5 rounded-xl text-sm font-bold text-indigo-300 hidden">
+                    🏠 الرئيسية
+                </button>
+            </div>
+        </header>
+
+        <!-- شريط عداد النقاط المباشر في أعلى كل لعبة -->
+        <div id="topScoreStrip" class="hidden fade-in">
+            <div class="flex items-center justify-between mb-2 px-1">
+                <span class="text-xs font-black text-amber-300">🏆 عداد النقاط المباشر</span>
+                <span class="text-xs text-slate-400">تراكمي عبر الجولات</span>
+            </div>
+            <div id="topScoreStripItems" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- =========================================================
+             الشاشة 1: إعداد اللاعبين
+             ========================================================= -->
+        <section id="setupScreen" class="glass-card p-5 sm:p-6 fade-in">
+            <div class="flex items-center justify-between mb-4">
+                <div>
+                    <h2 class="text-xl font-extrabold text-white m-0">قائمة اللاعبين</h2>
+                    <p class="text-xs text-slate-400 m-0 mt-1">أضف من صديقين (2) إلى ثمانية أصدقاء (8)</p>
+                </div>
+                <span id="playersCountBadge" class="px-3 py-1-5 rounded-full text-xs font-extrabold" style="background: rgba(99,102,241,0.2); border: 1px solid rgba(129,140,248,0.4); color: #c7d2fe;">0 / 8 لاعبين</span>
+            </div>
+
+            <!-- إضافة لاعب -->
+            <div class="flex gap-2 mb-3">
+                <input type="text" id="playerNameInput" maxlength="20" placeholder="اكتب اسم الصديق..." onkeydown="if(event.key==='Enter') addPlayer()">
+                <button onclick="addPlayer()" class="btn-3d bg-indigo-600 px-5 py-3 rounded-xl font-extrabold text-sm" style="white-space: nowrap;">
+                    + إضافة
+                </button>
+            </div>
+
+            <!-- قائمة اللاعبين الحالية -->
+            <div id="playersList" class="grid grid-cols-1 sm:grid-cols-2 gap-2-5 mb-5"></div>
+
+            <!-- زر الانتقال للألعاب -->
+            <button id="startLobbyBtn" onclick="openLobby()" class="btn-3d bg-emerald-600 w-full py-3-5 rounded-2xl font-black text-base pulse-glow">
+                أضف لاعبين على الأقل للبدء (0/2)
+            </button>
+        </section>
+
+        <!-- =========================================================
+             الشاشة 2: ساحة الألعاب ولوحة النقاط والفرق
+             ========================================================= -->
+        <section id="lobbyScreen" class="hidden fade-in">
+            <!-- لوحة النقاط التراكمية المباشرة -->
+            <div class="glass-card p-4 mb-4">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <div>
+                        <h3 class="text-sm font-extrabold text-amber-300 m-0">🏆 لوحة النقاط التراكمية (محفوظة تلقائياً)</h3>
+                        <p class="text-xs text-slate-400 m-0 mt-1">تستمر النقاط في كل الجولات حتى تضغط إعادة تعيين</p>
+                    </div>
+                    <div class="flex items-center gap-1-5">
+                        <button onclick="resetAllScores()" class="btn-3d px-2-5 py-1-5 rounded-xl bg-rose-600 text-xs font-extrabold">
+                            🔄 تصفير النقاط
+                        </button>
+                        <button onclick="backToPlayers()" class="btn-3d px-2-5 py-1-5 rounded-xl bg-slate-800 border text-xs font-bold text-slate-200">
+                            ✏️ اللاعبون
+                        </button>
+                    </div>
+                </div>
+                <div id="liveScoreboard" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+            </div>
+
+            <!-- نظام الفرق -->
+            <div class="glass-card p-4 mb-4" style="border-color: rgba(14, 165, 233, 0.35);">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2-5">
+                        <span class="text-2xl">⚔️</span>
+                        <div>
+                            <div class="text-sm font-black text-white">نظام الفرق (أزرق vs أحمر)</div>
+                            <div class="text-xs text-slate-400">قسّم الشلة لفريقين وتابع مجموع نقاط كل فريق</div>
+                        </div>
+                    </div>
+                    <button id="toggleTeamsBtn" onclick="toggleTeamsMode()" class="btn-3d px-3 py-2 rounded-xl bg-slate-800 border text-xs font-extrabold text-slate-200">
+                        تفعيل الفرق
+                    </button>
+                </div>
+
+                <div id="teamsPanel" class="hidden mt-3 pt-3 border-t">
+                    <div class="flex items-center justify-between mb-2-5">
+                        <span class="text-xs text-slate-400 font-bold">اضغط على اسم أي لاعب لتبديل فريقه:</span>
+                        <button onclick="autoBalanceTeams()" class="btn-3d text-xs font-bold px-2-5 py-1 rounded-lg bg-indigo-600">
+                            🔀 توزيع تلقائي
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2-5">
+                        <div class="p-3 rounded-xl" style="background: rgba(14, 165, 233, 0.12); border: 1px solid rgba(56, 189, 248, 0.35);">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-black text-sky-300">🔵 الفريق الأزرق</span>
+                                <span id="blueTeamScoreBadge" class="text-xs font-black px-2 py-0-5 rounded-full bg-sky-600">0</span>
+                            </div>
+                            <div id="blueTeamMembers" class="flex flex-wrap gap-1-5"></div>
+                        </div>
+                        <div class="p-3 rounded-xl" style="background: rgba(244, 63, 94, 0.12); border: 1px solid rgba(251, 113, 133, 0.35);">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-black text-rose-300">🔴 الفريق الأحمر</span>
+                                <span id="redTeamScoreBadge" class="text-xs font-black px-2 py-0-5 rounded-full bg-rose-600">0</span>
+                            </div>
+                            <div id="redTeamMembers" class="flex flex-wrap gap-1-5"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between mb-3">
+                <h2 class="text-lg font-extrabold text-white m-0">اختر اللعبة</h2>
+                <span class="text-xs text-slate-400">7 ألعاب جماعية متنوعة</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3-5">
+                <!-- 1. اكشف الجاسوس -->
+                <button onclick="startSpyGame()" class="btn-3d glass-card p-4 text-right flex flex-col justify-between" style="border-color: rgba(244, 63, 94, 0.35);">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-3xl">🕵️‍♂️</span>
+                            <span class="text-xs font-extrabold px-2-5 py-1 rounded-full text-rose-200" style="background: rgba(244, 63, 94, 0.2);">3+ لاعبين • خداع</span>
+                        </div>
+                        <h3 class="text-lg font-black text-white m-0 mb-1">اكشف الجاسوس</h3>
+                        <p class="text-xs text-slate-400 m-0">الكل يعرف المكان ما عدا الجاسوس! اسألوا واكشفوه قبل انتهاء الوقت (تحتاج 3 لاعبين فأكثر).</p>
+                    </div>
+                    <div class="mt-3 text-xs font-extrabold text-rose-300">ابدأ الجولة ←</div>
+                </button>
+
+                <!-- 2. المتهم والمحقق -->
+                <button onclick="startDetectiveGame()" class="btn-3d glass-card p-4 text-right flex flex-col justify-between" style="border-color: rgba(245, 158, 11, 0.35);">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-3xl">⚖️</span>
+                            <span class="text-xs font-extrabold px-2-5 py-1 rounded-full text-amber-200" style="background: rgba(245, 158, 11, 0.2);">3+ لاعبين • تحقيق وغموض</span>
+                        </div>
+                        <h3 class="text-lg font-black text-white m-0 mb-1">المتهم والمحقق</h3>
+                        <p class="text-xs text-slate-400 m-0">قضية غامضة، محقق يطرح الأسئلة، ومشتبه بهم بينهم المجرم الحقيقي (تحتاج 3 لاعبين فأكثر).</p>
+                    </div>
+                    <div class="mt-3 text-xs font-extrabold text-amber-300">ابدأ التحقيق ←</div>
+                </button>
+
+                <!-- 3. تحدي المثنى -->
+                <button onclick="startDuoGame()" class="btn-3d glass-card p-4 text-right flex flex-col justify-between" style="border-color: rgba(16, 185, 129, 0.35);">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-3xl">🗣️</span>
+                            <span class="text-xs font-extrabold px-2-5 py-1 rounded-full text-emerald-200" style="background: rgba(16, 185, 129, 0.2);">3+ لاعبين • مواجهة ثنائية</span>
+                        </div>
+                        <h3 class="text-lg font-black text-white m-0 mb-1">تحدي المثنى</h3>
+                        <p class="text-xs text-slate-400 m-0">اشرح الكلمة لزميلك دون نطق الكلمات الممنوعة خلال 60 ثانية (تحتاج 3 لاعبين فأكثر).</p>
+                    </div>
+                    <div class="mt-3 text-xs font-extrabold text-emerald-300">ابدأ التحدي ←</div>
+                </button>
+
+                <!-- 4. مين فينا؟ -->
+                <button onclick="startWhoGame()" class="btn-3d glass-card p-4 text-right flex flex-col justify-between" style="border-color: rgba(139, 92, 246, 0.35);">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-3xl">🤔</span>
+                            <span class="text-xs font-extrabold px-2-5 py-1 rounded-full text-indigo-200" style="background: rgba(139, 92, 246, 0.2);">3+ لاعبين • صراحة وضحك</span>
+                        </div>
+                        <h3 class="text-lg font-black text-white m-0 mb-1">مين فينا؟</h3>
+                        <p class="text-xs text-slate-400 m-0">أسئلة جريئة ومضحكة تشيرون فيها على أكثر شخص تنطبق عليه الصفة (تحتاج 3 لاعبين فأكثر).</p>
+                    </div>
+                    <div class="mt-3 text-xs font-extrabold text-indigo-300">ابدأ التصويت ←</div>
+                </button>
+
+                <!-- 5. تحدي البرق -->
+                <button onclick="startReflexGame()" class="btn-3d glass-card p-4 text-right flex flex-col justify-between" style="border-color: rgba(14, 165, 233, 0.35);">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-3xl">⚡</span>
+                            <span class="text-xs font-extrabold px-2-5 py-1 rounded-full text-sky-200" style="background: rgba(14, 165, 233, 0.2);">سرعة بديهة</span>
+                        </div>
+                        <h3 class="text-lg font-black text-white m-0 mb-1">تحدي البرق</h3>
+                        <p class="text-xs text-slate-400 m-0">اضغط بأسرع ما يمكن فور تحول الشاشة للأخضر! الأسرع يكسب الجولة.</p>
+                    </div>
+                    <div class="mt-3 text-xs font-extrabold text-sky-300">اختبر سرعتكم ←</div>
+                </button>
+
+                <!-- 6. القنبلة الموقوتة -->
+                <button onclick="startBombGame()" class="btn-3d glass-card p-4 text-right flex flex-col justify-between" style="border-color: rgba(249, 115, 22, 0.35);">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-3xl">💣</span>
+                            <span class="text-xs font-extrabold px-2-5 py-1 rounded-full text-orange-200" style="background: rgba(249, 115, 22, 0.2);">3+ لاعبين • حماس وسرعة</span>
+                        </div>
+                        <h3 class="text-lg font-black text-white m-0 mb-1">القنبلة الموقوتة</h3>
+                        <p class="text-xs text-slate-400 m-0">أجب على التحدي ومرر الهاتف بسرعة قبل أن تنفجر القنبلة في يدك (تحتاج 3 لاعبين فأكثر).</p>
+                    </div>
+                    <div class="mt-3 text-xs font-extrabold text-orange-300">شغّل الفتيل ←</div>
+                </button>
+
+                <!-- 7. إنسان - نبات - حيوان - جماد - بلاد -->
+                <button onclick="startCategoriesGame()" class="btn-3d glass-card p-4 text-right flex flex-col justify-between sm:col-span-2" style="border-color: rgba(6, 182, 212, 0.4);">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-3xl">🔤</span>
+                            <span class="text-xs font-extrabold px-2-5 py-1 rounded-full text-cyan-200" style="background: rgba(6, 182, 212, 0.2);">حروف ومعلومات</span>
+                        </div>
+                        <h3 class="text-lg font-black text-white m-0 mb-1">إنسان • نبات • حيوان • جماد • بلاد</h3>
+                        <p class="text-xs text-slate-400 m-0">حرف عشوائي ومؤقت 45 ثانية! اذكروا الكلمات الخمس ثم احسبوا النقاط لكل لاعب.</p>
+                    </div>
+                    <div class="mt-3 text-xs font-extrabold text-cyan-300">اختر حرفاً وابدأ ←</div>
+                </button>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             شاشة تمرير الهاتف السري (Pass & Play)
+             ========================================================= -->
+        <section id="passScreen" class="hidden glass-card p-6 text-center fade-in">
+            <div class="text-xs font-bold text-indigo-300 mb-2">توزيع سري للأدوار</div>
+            <div class="text-4xl mb-3">📱</div>
+            <h2 class="text-xl font-extrabold text-slate-300 m-0 mb-1">مرر الهاتف إلى:</h2>
+            <div id="passPlayerName" class="text-3xl font-black text-white mb-5"></div>
+
+            <button id="revealRoleBtn" onclick="revealCurrentPassRole()" class="btn-3d bg-indigo-600 w-full py-4 rounded-2xl font-black text-base">
+                👁️ أنا <span id="passBtnPlayerName"></span> — اكشف دوري
+            </button>
+
+            <div id="roleSecretCard" class="hidden mt-5 p-5 rounded-2xl text-center" style="background: rgba(15, 23, 42, 0.92); border: 1px solid rgba(148, 163, 184, 0.25);">
+                <div id="secretRoleBadge" class="inline-block px-3 py-1 rounded-full text-xs font-black mb-2"></div>
+                <h3 id="secretRoleTitle" class="text-2xl font-black text-white m-0 mb-2"></h3>
+                <p id="secretRoleDesc" class="text-sm text-slate-300 m-0 mb-5"></p>
+                <button id="nextPassBtn" onclick="advancePassQueue()" class="btn-3d bg-emerald-600 w-full py-3-5 rounded-xl font-extrabold text-sm">
+                    إخفاء وتمرير للهاتف التالي ←
+                </button>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             لعبة 1: اكشف الجاسوس
+             ========================================================= -->
+        <section id="spyRoundScreen" class="hidden glass-card p-5 sm:p-6 text-center fade-in">
+            <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold text-rose-300">🕵️‍♂️ جولة الجاسوس</span>
+                <div class="flex items-center gap-1-5">
+                    <button onclick="setSpyDuration(120)" class="btn-3d px-2 py-1 rounded-lg text-xs font-bold bg-slate-800 border text-slate-200">2د</button>
+                    <button onclick="setSpyDuration(180)" class="btn-3d px-2 py-1 rounded-lg text-xs font-bold bg-slate-800 border text-slate-200">3د</button>
+                    <button onclick="setSpyDuration(300)" class="btn-3d px-2 py-1 rounded-lg text-xs font-bold bg-slate-800 border text-slate-200">5د</button>
+                </div>
+            </div>
+
+            <div id="spyTimer" class="text-4xl font-black text-amber-300 mb-2">03:00</div>
+            <p class="text-xs text-slate-400 m-0 mb-4">اطرحوا أسئلة ذكية لبعضكم البعض لاكتشاف الجاسوس دون كشف المكان بوضوح!</p>
+
+            <div class="grid grid-cols-2 gap-2-5 mb-4">
+                <button onclick="toggleSpyTimer()" id="spyPauseBtn" class="btn-3d bg-slate-800 border py-2-5 rounded-xl text-xs font-extrabold text-white">⏸️ إيقاف / استئناف</button>
+                <button onclick="openSpyVoting()" class="btn-3d bg-rose-600 py-2-5 rounded-xl text-xs font-extrabold">🗳️ بدء التصويت الآن</button>
+            </div>
+
+            <!-- شاشة التصويت السري الفردي للجاسوس -->
+            <div id="spyVotingBox" class="hidden p-4 rounded-2xl text-center mb-4" style="background: rgba(15, 23, 42, 0.94); border: 1px solid rgba(244, 63, 94, 0.45);">
+                <div class="text-xs font-extrabold text-rose-300 mb-1">🗳️ تصويت سري (مرر الهاتف)</div>
+                <div class="text-base font-black text-white mb-1">صوّت يا: <span id="spyVoterName" class="text-amber-300"></span></div>
+                <p class="text-xs text-slate-400 m-0 mb-3">مين شاكك إنه الجاسوس؟ (الإجابة الصحيحة = +1 نقطة تلقائياً)</p>
+                <div id="spyVoteTargets" class="grid grid-cols-2 gap-2"></div>
+            </div>
+
+            <!-- شاشة تخمين الجاسوس للكلمة السرية من اختيارات -->
+            <div id="spyGuessBox" class="hidden p-4 rounded-2xl text-center mb-4" style="background: rgba(15, 23, 42, 0.96); border: 1px solid rgba(251, 191, 36, 0.5);">
+                <div class="text-xs font-extrabold text-amber-300 mb-1">🎯 فرصة الجاسوس الأخيرة</div>
+                <div class="text-base font-black text-white mb-1">مرر الهاتف للجاسوس: <span id="spyGuessPlayerName" class="text-rose-300"></span></div>
+                <p class="text-xs text-slate-300 m-0 mb-3">اختر الكلمة السرية الصحيحة من الاختيارات التالية (+1 نقطة لو صح، و 0 لو غلط):</p>
+                <div id="spyGuessOptions" class="grid grid-cols-2 gap-2"></div>
+            </div>
+
+            <div id="spyResultBox" class="hidden p-4 rounded-2xl text-right" style="background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(148, 163, 184, 0.25);">
+                <div class="text-xs font-extrabold text-rose-300 mb-1">الفئة: <span id="revealedSpyCategory" class="text-amber-300"></span></div>
+                <div class="text-sm font-bold text-slate-300 mb-1">الجاسوس كان: <span id="revealedSpyName" class="text-rose-300 font-black"></span></div>
+                <div class="text-sm font-bold text-slate-300 mb-2">الكلمة السرية كانت: <span id="revealedSpyPlace" class="text-emerald-300 font-black"></span></div>
+                <div id="spyGuessOutcomeBadge" class="mb-3 p-2-5 rounded-xl text-xs font-extrabold"></div>
+
+                <div id="spyVotesSummary" class="mb-3 p-2-5 rounded-xl text-xs text-slate-200" style="background: rgba(30, 41, 59, 0.75);"></div>
+
+                <button onclick="startSpyGame()" class="btn-3d bg-indigo-600 w-full py-2-5 rounded-xl text-xs font-extrabold">
+                    جولة جاسوس جديدة ↻
+                </button>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             لعبة 2: المتهم والمحقق
+             ========================================================= -->
+        <section id="detectiveRoundScreen" class="hidden glass-card p-5 sm:p-6 fade-in">
+            <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold text-amber-300">⚖️ ملف القضية</span>
+                <span id="detectiveInvestigatorBadge" class="text-xs font-extrabold px-3 py-1 rounded-full text-amber-200" style="background: rgba(245, 158, 11, 0.2);"></span>
+            </div>
+
+            <div class="p-4 rounded-2xl mb-4" style="background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(245, 158, 11, 0.3);">
+                <h3 id="detectiveCaseTitle" class="text-xl font-black text-amber-300 m-0 mb-2"></h3>
+                <p id="detectiveCaseStory" class="text-sm text-slate-200 m-0 mb-2" style="line-height: 1.7;"></p>
+                <div id="detectiveClueBox" class="hidden mt-3 p-3 rounded-xl text-xs text-amber-200" style="background: rgba(245, 158, 11, 0.12); border: 1px dashed rgba(251, 191, 36, 0.45);"></div>
+            </div>
+
+            <div class="flex gap-2 mb-4">
+                <button onclick="revealDetectiveClue()" id="detectiveClueBtn" class="btn-3d bg-slate-800 border flex-1 py-2-5 px-3 rounded-xl text-xs font-extrabold text-amber-300">
+                    🔍 إظهار دليل إضافي للمحقق
+                </button>
+                <button onclick="openDetectiveAccusation()" id="detectiveAccuseOpenBtn" class="btn-3d bg-amber-500 px-3 py-2-5 rounded-xl text-xs font-extrabold">
+                    ⚖️ توجيه الاتهام النهائي
+                </button>
+            </div>
+
+            <!-- اختيار المحقق للمتهم -->
+            <div id="detectiveAccuseBox" class="hidden p-4 rounded-2xl text-center mb-4" style="background: rgba(15, 23, 42, 0.95); border: 1px solid rgba(245, 158, 11, 0.45);">
+                <div class="text-xs font-extrabold text-amber-300 mb-1">⚖️ قرار المحقق النهائي</div>
+                <p class="text-xs text-slate-300 m-0 mb-3">اختر الشخص الذي تتهمه بارتكاب الجريمة (صح = +2 للمحقق، خطأ = +2 للمجرم):</p>
+                <div id="detectiveSuspectButtons" class="grid grid-cols-2 gap-2"></div>
+            </div>
+
+            <div id="detectiveSolutionBox" class="hidden p-3-5 rounded-xl mb-4 text-xs" style="background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35);">
+                <div id="detectiveVerdictText" class="text-sm font-black mb-1-5"></div>
+                <div class="font-bold text-emerald-300">المجرم الحقيقي هو: <span id="revealedCulpritName" class="text-white font-black"></span></div>
+                <div id="detectiveCaseReason" class="text-slate-300 mt-1"></div>
+            </div>
+
+            <button onclick="startDetectiveGame()" class="btn-3d bg-indigo-600 w-full py-2-5 rounded-xl text-xs font-extrabold">
+                قضية جديدة ↻
+            </button>
+        </section>
+
+        <!-- =========================================================
+             لعبة 3: تحدي المثنى
+             ========================================================= -->
+        <section id="duoGameScreen" class="hidden glass-card p-5 sm:p-6 text-center fade-in">
+            <div class="flex items-center justify-between mb-3">
+                <span id="duoPairLabel" class="text-xs font-extrabold text-emerald-300"></span>
+                <span id="duoTimer" class="text-2xl font-black text-amber-300">60s</span>
+            </div>
+
+            <div class="p-5 rounded-2xl mb-4" style="background: rgba(15, 23, 42, 0.92); border: 1px solid rgba(16, 185, 129, 0.35);">
+                <div class="text-xs text-slate-400 mb-1">الكلمة المطلوب شرحها:</div>
+                <div id="duoTargetWord" class="text-3xl font-black text-white mb-4"></div>
+
+                <div class="text-xs font-bold text-rose-300 mb-2">🚫 كلمات ممنوعة أثناء الشرح:</div>
+                <div id="duoForbiddenList" class="flex flex-wrap justify-center gap-2"></div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 mb-3">
+                <button onclick="duoCorrectWord()" class="btn-3d bg-emerald-600 py-3-5 rounded-2xl font-black text-sm">
+                    ✅ صح (+1 نقطة)
+                </button>
+                <button onclick="duoSkipWord()" class="btn-3d bg-slate-800 border py-3-5 rounded-2xl font-extrabold text-sm text-rose-300">
+                    ⏭️ تخطي / مخالفة
+                </button>
+            </div>
+
+            <div class="text-xs text-slate-400">
+                نقاط الجولة: <span id="duoRoundScore" class="text-emerald-300 font-black">0</span> |
+                متخطاة: <span id="duoRoundSkipped" class="text-rose-300 font-black">0</span>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             لعبة 4: مين فينا؟
+             ========================================================= -->
+        <section id="whoGameScreen" class="hidden glass-card p-5 sm:p-6 text-center fade-in">
+            <div class="text-xs font-bold text-indigo-300 mb-2">🤔 تصويت الشلة</div>
+            <div class="p-5 rounded-2xl mb-4" style="background: rgba(15, 23, 42, 0.92); border: 1px solid rgba(139, 92, 246, 0.35);">
+                <h3 id="whoQuestionText" class="text-xl sm:text-2xl font-black text-white m-0" style="line-height: 1.5;"></h3>
+            </div>
+
+            <p class="text-xs text-slate-400 m-0 mb-3">اضغط على اسم الشخص الذي يحصل على أغلبية الأصوات لمنحه (+1 نقطة):</p>
+            <div id="whoPlayersButtons" class="grid grid-cols-2 gap-2-5 mb-4"></div>
+
+            <div class="grid grid-cols-2 gap-2-5">
+                <button onclick="nextWhoQuestion()" class="btn-3d bg-slate-800 border py-2-5 rounded-xl text-xs font-extrabold text-slate-200">
+                    سؤال بدون نقاط ⏭️
+                </button>
+                <button onclick="openLobby()" class="btn-3d bg-indigo-600 py-2-5 rounded-xl text-xs font-extrabold">
+                    إنهاء والعودة للساحة
+                </button>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             لعبة 5: تحدي البرق (سرعة البديهة)
+             ========================================================= -->
+        <section id="reflexGameScreen" class="hidden glass-card p-5 sm:p-6 text-center fade-in">
+            <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold text-sky-300">⚡ تحدي البرق</span>
+                <span id="reflexTurnBadge" class="text-xs font-extrabold px-3 py-1 rounded-full text-sky-200" style="background: rgba(14, 165, 233, 0.2);"></span>
+            </div>
+
+            <button id="reflexPad" onclick="handleReflexTap()" class="btn-3d w-full rounded-2xl p-6 mb-4 flex flex-col items-center justify-center" style="min-height: 210px; background: #1e293b; border: 2px solid rgba(148, 163, 184, 0.3);">
+                <div id="reflexIcon" class="text-4xl mb-2">⏳</div>
+                <div id="reflexTitle" class="text-2xl font-black text-white mb-1">استعد...</div>
+                <div id="reflexDesc" class="text-xs text-slate-300">انتظر حتى يتحول اللون للأخضر ثم اضغط فوراً!</div>
+            </button>
+
+            <div id="reflexResultsBox" class="hidden p-4 rounded-2xl text-right mb-3" style="background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(148, 163, 184, 0.25);">
+                <div class="text-xs font-extrabold text-sky-300 mb-2">نتائج الجولة:</div>
+                <div id="reflexResultsList" class="space-y-1-5 text-xs mb-3"></div>
+                <button onclick="startReflexGame()" class="btn-3d bg-indigo-600 w-full py-2-5 rounded-xl text-xs font-extrabold">
+                    جولة سرعة جديدة ↻
+                </button>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             لعبة 6: القنبلة الموقوتة
+             ========================================================= -->
+        <section id="bombGameScreen" class="hidden glass-card p-5 sm:p-6 text-center fade-in">
+            <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold text-orange-300">💣 القنبلة الموقوتة</span>
+                <span class="text-xs text-slate-400">التمريرات: <span id="bombPassesCount" class="text-orange-300 font-black">0</span></span>
+            </div>
+
+            <div class="p-5 rounded-2xl mb-4" style="background: rgba(15, 23, 42, 0.92); border: 1px solid rgba(249, 115, 22, 0.35);">
+                <div id="bombEmoji" class="text-5xl mb-2 bomb-shake">💣</div>
+                <div id="bombPromptText" class="text-lg sm:text-xl font-black text-white mb-2"></div>
+                <div id="bombStatusText" class="text-xs text-amber-300 font-bold">أجب ومرر الهاتف لمن بجانبك بسرعة!</div>
+            </div>
+
+            <button id="bombPassBtn" onclick="passBombToNext()" class="btn-3d bg-amber-500 w-full py-4 rounded-2xl font-black text-base mb-3">
+                أجبت! مرر القنبلة الآن ⚡
+            </button>
+
+            <div id="bombExplodedBox" class="hidden p-4 rounded-2xl text-right" style="background: rgba(244, 63, 94, 0.14); border: 1px solid rgba(251, 113, 133, 0.45);">
+                <div class="text-base font-black text-rose-300 mb-2">💥 بوووم! انفجرت القنبلة!</div>
+                <p class="text-xs text-slate-300 m-0 mb-3">اختر من انفجرت في يده القنبلة (سيحصل جميع بقية اللاعبين على +1 نقطة):</p>
+                <div id="bombLoserButtons" class="grid grid-cols-2 gap-2 mb-3"></div>
+                <button onclick="startBombGame()" class="btn-3d bg-indigo-600 w-full py-2-5 rounded-xl text-xs font-extrabold">
+                    قنبلة جديدة ↻
+                </button>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             لعبة 7: إنسان - نبات - حيوان - جماد - بلاد
+             ========================================================= -->
+        <section id="categoriesGameScreen" class="hidden glass-card p-5 sm:p-6 fade-in">
+            <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold text-cyan-300">🔤 إنسان • نبات • حيوان • جماد • بلاد</span>
+                <span id="categoriesTimer" class="text-2xl font-black text-amber-300">45s</span>
+            </div>
+
+            <div class="p-4 rounded-2xl text-center mb-4" style="background: rgba(15, 23, 42, 0.92); border: 1px solid rgba(6, 182, 212, 0.4);">
+                <div class="text-xs text-slate-400 mb-1">الحرف المطلوب:</div>
+                <div id="categoriesLetterDisplay" class="text-4xl font-black text-cyan-300 mb-2">أ</div>
+                <div class="flex flex-wrap justify-center gap-1-5 text-xs font-bold text-slate-200">
+                    <span class="px-2-5 py-1 rounded-lg bg-slate-800 border">👤 إنسان</span>
+                    <span class="px-2-5 py-1 rounded-lg bg-slate-800 border">🌿 نبات</span>
+                    <span class="px-2-5 py-1 rounded-lg bg-slate-800 border">🐾 حيوان</span>
+                    <span class="px-2-5 py-1 rounded-lg bg-slate-800 border">🪨 جماد</span>
+                    <span class="px-2-5 py-1 rounded-lg bg-slate-800 border">🌍 بلاد</span>
+                </div>
+            </div>
+
+            <div class="flex gap-2 mb-4">
+                <button onclick="toggleCategoriesTimer()" id="categoriesPauseBtn" class="btn-3d bg-slate-800 border flex-1 py-2-5 rounded-xl text-xs font-extrabold text-white">
+                    ⏸️ إيقاف / استئناف الوقت
+                </button>
+                <button onclick="finishCategoriesRound()" class="btn-3d bg-cyan-600 px-4 py-2-5 rounded-xl text-xs font-extrabold">
+                    ⏹️ إنهاء وحساب النقاط
+                </button>
+            </div>
+
+            <div class="p-4 rounded-2xl" style="background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(148, 163, 184, 0.22);">
+                <div class="text-xs font-extrabold text-cyan-300 mb-2">أضف (+1 نقطة) عن كل إجابة صحيحة في كل فئة:</div>
+                <div id="categoriesPlayersScoring" class="space-y-2 mb-3"></div>
+                <button onclick="startCategoriesGame()" class="btn-3d bg-indigo-600 w-full py-2-5 rounded-xl text-xs font-extrabold">
+                    حرف وجولة جديدة ↻
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        /* =========================================================
+           حالة التطبيق والحفظ المحلي (Offline State & Storage)
+           ========================================================= */
+        const STORAGE_KEY_PLAYERS = 'shalla_games_players_v2';
+        const STORAGE_KEY_TEAMS = 'shalla_games_teams_v2';
+        const STORAGE_KEY_SOUND = 'shalla_games_sound_v2';
+        const STORAGE_KEY_HISTORY = 'shalla_games_history_v1';
+
+        let players = [];
+        let teamsEnabled = false;
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        let passQueue = [];
+        let currentPassIndex = 0;
+        let roundSessionActive = false;
+        let detectiveRoundAwarded = false;
+        let bombRoundAwarded = false;
+        let spyGameData = {
+            usedWords: [],
+            duration: 180,
+            timeLeft: 180,
+            timer: null,
+            paused: false,
+            spyName: '',
+            place: '',
+            category: 'أماكن',
+            voterIndex: 0,
+            votes: [],
+            spyGuessChoice: '',
+            spyGuessCorrect: false
+        };
+        let detectiveGameData = { usedCases: [], investigatorName: '', culpritName: '', currentCase: null };
+        let duoGameData = { pairIndex: 0, timer: null, timeLeft: 60, score: 0, skipped: 0, usedWords: [], currentExplainer: '', currentGuesser: '' };
+        let usedWhoQuestions = [];
+        let reflexData = { playerIndex: 0, state: 'idle', startTime: 0, timeout: null, nextTurnTimeout: null, roundTimes: [] };
+        let bombData = { tickInterval: null, explodeTimeout: null, usedPrompts: [], passes: 0, startedAt: 0, durationMs: 18000 };
+        let categoriesData = { timer: null, timeLeft: 45, usedLetters: [], currentLetter: 'أ', paused: false };
+
+        function saveStateToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY_PLAYERS, JSON.stringify(players));
+                localStorage.setItem(STORAGE_KEY_TEAMS, JSON.stringify(Boolean(teamsEnabled)));
+                localStorage.setItem(STORAGE_KEY_SOUND, JSON.stringify(Boolean(soundEnabled)));
+            } catch (e) {
+                console.warn('تعذر حفظ حالة التطبيق:', e);
+            }
+        }
+
+        function loadStateFromStorage() {
+            try {
+                const rawPlayers = JSON.parse(localStorage.getItem(STORAGE_KEY_PLAYERS));
+                if (Array.isArray(rawPlayers)) {
+                    players = rawPlayers
+                        .filter(p => p && typeof p.name === 'string' && p.name.trim().length > 0)
+                        .slice(0, 8)
+                        .map((p, idx) => ({
+                            name: p.name.trim().slice(0, 20),
+                            score: Number.isFinite(Number(p.score)) ? Math.max(0, Number(p.score)) : 0,
+                            team: p.team === 'red' ? 'red' : 'blue'
+                        }));
+                    // ضبط توازن مبدئي إذا لم تُحدد الفرق بوضوح
+                    if (players.length > 1 && players.every(p => p.team === 'blue')) {
+                        players.forEach((p, idx) => { p.team = idx % 2 === 0 ? 'blue' : 'red'; });
+                    }
+                }
+
+                const rawTeams = localStorage.getItem(STORAGE_KEY_TEAMS);
+                if (rawTeams !== null) {
+                    teamsEnabled = JSON.parse(rawTeams) === true;
+                }
+
+                const rawSound = localStorage.getItem(STORAGE_KEY_SOUND);
+                if (rawSound !== null) {
+                    soundEnabled = JSON.parse(rawSound) === true;
+                }
+            } catch (e) {
+                console.warn('تعذر قراءة حالة التطبيق:', e);
+            }
+            loadUsedHistory();
+        }
+
+        function saveUsedHistory() {
+            try {
+                localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify({
+                    spy: spyGameData.usedWords,
+                    detective: detectiveGameData.usedCases,
+                    duo: duoGameData.usedWords,
+                    who: usedWhoQuestions,
+                    bomb: bombData.usedPrompts,
+                    letters: categoriesData.usedLetters
+                }));
+            } catch (e) {
+                console.warn('تعذر حفظ سجل الأسئلة:', e);
+            }
+        }
+
+        function loadUsedHistory() {
+            try {
+                const raw = JSON.parse(localStorage.getItem(STORAGE_KEY_HISTORY));
+                if (!raw || typeof raw !== 'object') return;
+                if (Array.isArray(raw.spy)) spyGameData.usedWords = raw.spy.filter(x => typeof x === 'string');
+                if (Array.isArray(raw.detective)) detectiveGameData.usedCases = raw.detective.filter(x => typeof x === 'string');
+                if (Array.isArray(raw.duo)) duoGameData.usedWords = raw.duo.filter(x => typeof x === 'string');
+                if (Array.isArray(raw.who)) usedWhoQuestions = raw.who.filter(x => typeof x === 'string');
+                if (Array.isArray(raw.bomb)) bombData.usedPrompts = raw.bomb.filter(x => typeof x === 'string');
+                if (Array.isArray(raw.letters)) categoriesData.usedLetters = raw.letters.filter(x => typeof x === 'string');
+            } catch (e) {
+                console.warn('تعذر قراءة سجل الأسئلة:', e);
+            }
+        }
+
+        function pickNonRepeating(list, usedList, keyFn) {
+            if (!Array.isArray(list) || list.length === 0) return null;
+            const safeUsed = Array.isArray(usedList) ? usedList : [];
+            const getKey = typeof keyFn === 'function' ? keyFn : (item) => String(item);
+            if (safeUsed.length >= list.length) {
+                safeUsed.length = 0;
+            }
+            const available = list.filter(item => !safeUsed.includes(getKey(item)));
+            const pool = available.length > 0 ? available : list;
+            const chosen = pool[Math.floor(Math.random() * pool.length)];
+            safeUsed.push(getKey(chosen));
+            saveUsedHistory();
+            return chosen;
+        }
+
+        /* =========================================================
+           بيانات الألعاب (موسوعة ضخمة ومتنوعة بدون تكرار)
+           ========================================================= */
+        const SPY_WORDS = [
+            // أماكن (35 مكاناً متنوعاً)
+            { category: 'أماكن', place: 'المستشفى', hint: 'أطباء، ممرضون، ورائحة معقم' },
+            { category: 'أماكن', place: 'الملعب', hint: 'جمهور، صافرة حكم، وعشب أخضر' },
+            { category: 'أماكن', place: 'المطار', hint: 'حقائب سفر، جوازات، وإقلاع' },
+            { category: 'أماكن', place: 'السينما', hint: 'شاشة كبيرة، ظلام، وفشار' },
+            { category: 'أماكن', place: 'المقهى', hint: 'قهوة، طاولات، وأحاديث طويلة' },
+            { category: 'أماكن', place: 'الشاطئ', hint: 'رمال، أمواج، ومظلات شمس' },
+            { category: 'أماكن', place: 'المدرسة', hint: 'سبورة، حصص، وجرس' },
+            { category: 'أماكن', place: 'المتحف', hint: 'آثار قديمة، لوحات، وهدوء' },
+            { category: 'أماكن', place: 'المطعم', hint: 'قائمة طعام، طباخ، وفاتورة' },
+            { category: 'أماكن', place: 'المكتبة', hint: 'رفوف كتب، هدوء، وقراءة' },
+            { category: 'أماكن', place: 'حديقة الحيوان', hint: 'أقفاص، حيوانات، وتذاكر' },
+            { category: 'أماكن', place: 'محطة القطار', hint: 'قضبان، رصيف، ومواعيد' },
+            { category: 'أماكن', place: 'الجيم (النادي الرياضي)', hint: 'أوزان، أجهزة جري، ولياقة' },
+            { category: 'أماكن', place: 'السوبر ماركت', hint: 'عربة تسوق، رفوف بضائع، وكاشير' },
+            { category: 'أماكن', place: 'الفندق', hint: 'استقبال، غرف مرقمة، ومفتاح كارت' },
+            { category: 'أماكن', place: 'الجامعة', hint: 'مدرجات، دكاترة، ومحاضرات' },
+            { category: 'أماكن', place: 'المخبز (الفرن)', hint: 'دقيق، عجين، ورائحة خبز طازج' },
+            { category: 'أماكن', place: 'صالون الحلاقة', hint: 'مقص، مرايا كبيرة، وماكينة حلاقة' },
+            { category: 'أماكن', place: 'محطة البنزين', hint: 'وقود، سيارات، وعداد لترات' },
+            { category: 'أماكن', place: 'الملاهي (مدينة الألعاب)', hint: 'أرجوحة، قطار الموت، وتذاكر' },
+            { category: 'أماكن', place: 'غواصة في الأعماق', hint: 'ضغط ماء، منظار، ومحيط' },
+            { category: 'أماكن', place: 'محطة الفضاء', hint: 'انعدام جاذبية، رواد فضاء، وكواكب' },
+            { category: 'أماكن', place: 'السيرك', hint: 'خيمة كبيرة، بهلوان، وخدع بصرية' },
+            { category: 'أماكن', place: 'الميناء البحري', hint: 'سفن عملاقة، حاويات، وبحارة' },
+            { category: 'أماكن', place: 'البنك', hint: 'خزائن، أموال، وأرقام انتظار' },
+            { category: 'أماكن', place: 'محكمة القضاء', hint: 'قاضٍ، محامٍ، وميزان العدالة' },
+            { category: 'أماكن', place: 'المسرح', hint: 'ستارة حمراء، ممثلون، وتصفيق' },
+            { category: 'أماكن', place: 'ورشة تصليح السيارات', hint: 'مفاتيح ربط، زيوت، ورفع سيارات' },
+            { category: 'أماكن', place: 'الصيدلية', hint: 'أدوية، روشتة طبية، وصيدلي' },
+            { category: 'أماكن', place: 'المعسكر الصحراوي', hint: 'خيام، نار، وسماء مليئة بالنجوم' },
+            { category: 'أماكن', place: 'استوديو التصوير', hint: 'إضاءة قوية، كاميرات، وخلفيات' },
+            { category: 'أماكن', place: 'مصنع الشوكولاتة', hint: 'خطوط إنتاج، كاكاو، وتغليف' },
+            { category: 'أماكن', place: 'محطة المترو', hint: 'نفق تحت الأرض، تذاكر، وسرعة' },
+            { category: 'أماكن', place: 'قلعة أثرية', hint: 'أسوار عالية، أبراج مراقبة، وتاريخ' },
+            { category: 'أماكن', place: 'سوق السمك', hint: 'ثلج، أصوات باعة، ومأكولات بحرية' },
+
+            // أكلات ومشروبات (30 صنفاً)
+            { category: 'أكلات ومشروبات', place: 'البيتزا', hint: 'عجينة، جبنة سايحة، وصلصة' },
+            { category: 'أكلات ومشروبات', place: 'الكشري', hint: 'مكرونة، أرز، عدس، وبصل مقرمش' },
+            { category: 'أكلات ومشروبات', place: 'الشاورما', hint: 'لحم أو دجاج متبل، ثومية، وخبز' },
+            { category: 'أكلات ومشروبات', place: 'السوشي', hint: 'أرز ملفوف، أعشاب بحرية، ومطبخ آسيوي' },
+            { category: 'أكلات ومشروبات', place: 'البرجر', hint: 'قطعة لحم، خبز دائري، وبطاطس مقلية' },
+            { category: 'أكلات ومشروبات', place: 'الملوخية', hint: 'لون أخضر، ثوم وكزبرة، وشوربة' },
+            { category: 'أكلات ومشروبات', place: 'المنسف', hint: 'أرز، لحم، ولبن جميد' },
+            { category: 'أكلات ومشروبات', place: 'الآيس كريم', hint: 'بارد جداً، نكهات متنوعة، وصيف' },
+            { category: 'أكلات ومشروبات', place: 'الكبسة', hint: 'أرز بسمتي، بهارات، ولحم أو دجاج' },
+            { category: 'أكلات ومشروبات', place: 'المكرونة بالبشاميل', hint: 'صينية في الفرن، صوص أبيض، ولحم مفروم' },
+            { category: 'أكلات ومشروبات', place: 'الفلافل (الطعمية)', hint: 'فول أو حمص مطحون، زيت ساخن، وسمسم' },
+            { category: 'أكلات ومشروبات', place: 'الكنافة', hint: 'حلوى شرقية، شربات، وجبنة أو قشطة' },
+            { category: 'أكلات ومشروبات', place: 'المحشي', hint: 'ورق عنب أو كوسة محشوة بالأرز والخلطة' },
+            { category: 'أكلات ومشروبات', place: 'الفطير المشلتت', hint: 'طبقات مورقة، سمن بلدي، وعسل أبيض' },
+            { category: 'أكلات ومشروبات', place: 'القهوة التركي', hint: 'كنكة، بن مطحون، ووش فنجان' },
+            { category: 'أكلات ومشروبات', place: 'المشويات (كباب وكفتة)', hint: 'فحم مشتعل، أسياخ، وسلطة طحينة' },
+            { category: 'أكلات ومشروبات', place: 'الوافل والبان كيك', hint: 'فطور حلو، شوكولاتة، وفواكه' },
+            { category: 'أكلات ومشروبات', place: 'العدس الأصفر', hint: 'أكلة شتوية دافئة، بصل، وخبز محمص' },
+            { category: 'أكلات ومشروبات', place: 'المانجو', hint: 'فاكهة صيفية صفراء أو برتقالية وعصيرها مشهور' },
+            { category: 'أكلات ومشروبات', place: 'البسبوسة', hint: 'سميد، جوز هند، وشربات ساخن' },
+            { category: 'أكلات ومشروبات', place: 'أم علي', hint: 'حلوى ساخنة باللبن والمكسرات في الفرن' },
+            { category: 'أكلات ومشروبات', place: 'الحواوشي', hint: 'خبز بلدي محشو لحم مفروم ومتبل في الفرن' },
+            { category: 'أكلات ومشروبات', place: 'الكريب', hint: 'عجينة رقيقة مطوية بحشو حلو أو حادق' },
+            { category: 'أكلات ومشروبات', place: 'البطيخ', hint: 'فاكهة صيفية كبيرة حمراء من الداخل' },
+            { category: 'أكلات ومشروبات', place: 'السحلب', hint: 'مشروب شتوي دافئ بالحليب والقرفة والمكسرات' },
+            { category: 'أكلات ومشروبات', place: 'الدوناتس', hint: 'حلوى دائرية مجوفة ومزينة بالسكر أو الشوكولاتة' },
+            { category: 'أكلات ومشروبات', place: 'الجمبري (الروبيان)', hint: 'مأكولات بحرية لذيذة مقلية أو مشوية' },
+            { category: 'أكلات ومشروبات', place: 'القطايف', hint: 'حلوى رمضانية محشوة مكسرات أو قشطة' },
+            { category: 'أكلات ومشروبات', place: 'المندي', hint: 'لحم أو دجاج مطهو على البخار والحطب مع الأرز' },
+            { category: 'أكلات ومشروبات', place: 'عصير القصب', hint: 'مشروب شعبي منعش وبارد بلون أخضر فاتح' },
+
+            // أشخاص ومشاهير ومهن (30 شخصية)
+            { category: 'أشخاص ومشاهير', place: 'محمد صلاح', hint: 'لاعب كرة قدم مصري شهير في الدوري الإنجليزي' },
+            { category: 'أشخاص ومشاهير', place: 'ليونيل ميسي', hint: 'أسطورة كرة قدم أرجنتيني وفائز بكأس العالم' },
+            { category: 'أشخاص ومشاهير', place: 'كريستيانو رونالدو', hint: 'نجم كرة قدم برتغالي مشهور بالقفزات واللياقة' },
+            { category: 'أشخاص ومشاهير', place: 'عادل إمام', hint: 'ممثل كوميدي عربي كبير وأفلام شهيرة' },
+            { category: 'أشخاص ومشاهير', place: 'أم كلثوم', hint: 'كوكب الشرق وصوت غنائي عربي خالد' },
+            { category: 'أشخاص ومشاهير', place: 'ألبرت أينشتاين', hint: 'عالم فيزياء مشهور بنظرية النسبية وشعره المبعثر' },
+            { category: 'أشخاص ومشاهير', place: 'الطبيب الجراح', hint: 'مهنة ترتدي بالطو أبيض وتجري عمليات دقيقة' },
+            { category: 'أشخاص ومشاهير', place: 'رائد الفضاء', hint: 'شخص يرتدي بدلة خاصة ويسبح خارج كوكب الأرض' },
+            { category: 'أشخاص ومشاهير', place: 'أحمد زويل', hint: 'عالم مصري حاصل على جائزة نوبل في الكيمياء' },
+            { category: 'أشخاص ومشاهير', place: 'مجدي يعقوب', hint: 'جراح قلب عالمي شهير بلقب ملك القلوب' },
+            { category: 'أشخاص ومشاهير', place: 'نجيب محفوظ', hint: 'أديب عربي فاز بجائزة نوبل في الأدب' },
+            { category: 'أشخاص ومشاهير', place: 'فيروز', hint: 'مطربة لبنانية ارتبط صوتها بالصباح والقهوة' },
+            { category: 'أشخاص ومشاهير', place: 'عمرو دياب', hint: 'مطرب عربي ملقب بالهضبة وأغانيه صيفية' },
+            { category: 'أشخاص ومشاهير', place: 'أحمد حلمي', hint: 'ممثل كوميدي مصري بأفلام خفيفة الظل' },
+            { category: 'أشخاص ومشاهير', place: 'سبايدرمان', hint: 'بطل خارق يطلق خيوط العنكبوت ويتسلق المباني' },
+            { category: 'أشخاص ومشاهير', place: 'باتمان', hint: 'بطل خارق يرتدي زي الوطواط ويحمي مدينة جوثام' },
+            { category: 'أشخاص ومشاهير', place: 'شارلوك هولمز', hint: 'محقق شهير بعدسة مكبرة وذكاء حاد' },
+            { category: 'أشخاص ومشاهير', place: 'رجل الإطفاء', hint: 'شخص شجاع يواجه النيران وينقذ الناس' },
+            { category: 'أشخاص ومشاهير', place: 'الطيار', hint: 'يقود الطائرة في السماء ويرتدي زياً رسمياً' },
+            { category: 'أشخاص ومشاهير', place: 'الشيف (الطباخ)', hint: 'يرتدي قبعة بيضاء ويبدع في تحضير الأطباق' },
+            { category: 'أشخاص ومشاهير', place: 'ابن بطوطة', hint: 'رحالة عربي شهير جاب العالم وكتب رحلاته' },
+            { category: 'أشخاص ومشاهير', place: 'توت عنخ آمون', hint: 'ملك فرعوني شاب اشتهر بقناعه الذهبي' },
+            { category: 'أشخاص ومشاهير', place: 'إيلون ماسك', hint: 'رجل أعمال شهير بالسيارات الكهربائية وصواريخ الفضاء' },
+            { category: 'أشخاص ومشاهير', place: 'محمد هنيدي', hint: 'نجم كوميدي مصري اشتهر بأدوار خفيفة الظل' },
+            { category: 'أشخاص ومشاهير', place: 'تامر حسني', hint: 'مطرب وممثل عربي ملقب بنجم الجيل' },
+            { category: 'أشخاص ومشاهير', place: 'المهندس المعماري', hint: 'يصمم المباني والأبراج ويرسم المخططات' },
+            { category: 'أشخاص ومشاهير', place: 'الغواص', hint: 'يرتدي أسطوانة أكسجين ويستكشف أعماق البحار' },
+            { category: 'أشخاص ومشاهير', place: 'المبرمج', hint: 'يكتب الأكواد ويصنع التطبيقات والمواقع' },
+            { category: 'أشخاص ومشاهير', place: 'حارس المرمى', hint: 'يرتدي قفازات ويحمي الشباك من الأهداف' },
+            { category: 'أشخاص ومشاهير', place: 'مستر بين (Mr. Bean)', hint: 'شخصية كوميدية صامتة شهيرة بتعبيرات الوجه' },
+
+            // ألعاب ورياضات (25 لعبة)
+            { category: 'ألعاب ورياضات', place: 'فيفا (EA FC)', hint: 'لعبة فيديو كرة قدم، فرق، ومباريات أونلاين' },
+            { category: 'ألعاب ورياضات', place: 'ببجي (PUBG)', hint: 'معركة بقاء، مظلة، وآخر من ينجو يفوز' },
+            { category: 'ألعاب ورياضات', place: 'ماينكرافت', hint: 'مكعبات، بناء عوالم، واستكشاف ليلاً' },
+            { category: 'ألعاب ورياضات', place: 'الشطرنج', hint: 'رقعة مربعات، ملك ووزير، وتفكير استراتيجي' },
+            { category: 'ألعاب ورياضات', place: 'أونو (UNO)', hint: 'بطاقات ملونة، أرقام، وتقول أونو قبل آخر ورقة' },
+            { category: 'ألعاب ورياضات', place: 'البلايستيشن', hint: 'جهاز ألعاب منزلي وذراع تحكم' },
+            { category: 'ألعاب ورياضات', place: 'الغميضة (الاستغماية)', hint: 'لعبة يغمض فيها شخص عينيه ويعد والبقية يختبئون' },
+            { category: 'ألعاب ورياضات', place: 'كرة السلة', hint: 'كرة برتقالية، سلة عالية، ومراوغة' },
+            { category: 'ألعاب ورياضات', place: 'الدومينو', hint: 'قطع مستطيلة منقطة بأرقام وتوضع بجانب بعضها' },
+            { category: 'ألعاب ورياضات', place: 'الطاولة (النرد)', hint: 'صندوق خشبي، زهرتان، وأقراص بيضاء وسوداء' },
+            { category: 'ألعاب ورياضات', place: 'بنك الحظ (مونوبولي)', hint: 'شراء شوارع وفنادق وأموال ورقية' },
+            { category: 'ألعاب ورياضات', place: 'السباحة', hint: 'رياضة في الماء وحمامات سباحة أو بحر' },
+            { category: 'ألعاب ورياضات', place: 'التنس الأرضي', hint: 'مضرب، كرة صفراء صغيرة، وشبكة في المنتصف' },
+            { category: 'ألعاب ورياضات', place: 'البولينج', hint: 'كرة ثقيلة، ممر خشبي، وإسقاط 10 قوارير' },
+            { category: 'ألعاب ورياضات', place: 'البلياردو', hint: 'طاولة خضراء، عصا طويلة، وكرات ملونة' },
+            { category: 'ألعاب ورياضات', place: 'فورتنايت (Fortnite)', hint: 'لعبة فيديو تجمع بين القتال والبناء السريع' },
+            { category: 'ألعاب ورياضات', place: 'GTA (جاتا)', hint: 'عالم مفتوح، سيارات، ومهمات في المدينة' },
+            { category: 'ألعاب ورياضات', place: 'شد الحبل', hint: 'فريقان يسحبان حبلاً طويلاً في اتجاهين متعاكسين' },
+            { category: 'ألعاب ورياضات', place: 'الكراسي الموسيقية', hint: 'دوران حول كراسي أقل من عدد اللاعبين' },
+            { category: 'ألعاب ورياضات', place: 'ركوب الدراجات', hint: 'عجلتان، بدال، وخوذة أمان' },
+            { category: 'ألعاب ورياضات', place: 'الكاراتيه والتايكوندو', hint: 'فنون قتالية، بدلة بيضاء، وأحزمة ملونة' },
+            { category: 'ألعاب ورياضات', place: 'تنس الطاولة (بنج بونج)', hint: 'طاولة صغيرة، مضرب خفيف، وكرة سريعة' },
+            { category: 'ألعاب ورياضات', place: 'لعبة السلم والثعبان', hint: 'لوحة مربعات مرقمة وزهر نرد وصعود وهبوط' },
+            { category: 'ألعاب ورياضات', place: 'الملاكمة', hint: 'حلبة، قفازات كبيرة، وجولات قتال' },
+            { category: 'ألعاب ورياضات', place: 'الكرة الطائرة', hint: 'شبكة مرتفعة وتمرير الكرة باليد دون لمس الأرض' },
+
+            // حيوانات وأشياء (25 عنصراً)
+            { category: 'حيوانات وأشياء', place: 'الأسد', hint: 'ملك الغابة وزئير قوي' },
+            { category: 'حيوانات وأشياء', place: 'الدولفين', hint: 'كائن بحري ذكي وصديق للإنسان' },
+            { category: 'حيوانات وأشياء', place: 'البطريق', hint: 'طائر لا يطير ويعيش في الجليد' },
+            { category: 'حيوانات وأشياء', place: 'الجمل', hint: 'سفينة الصحراء ويتحمل العطش' },
+            { category: 'حيوانات وأشياء', place: 'الباندا', hint: 'دب أبيض وأسود يأكل الخيزران' },
+            { category: 'حيوانات وأشياء', place: 'الهاتف الذكي', hint: 'شاشة لمس، تطبيقات، وكاميرا' },
+            { category: 'حيوانات وأشياء', place: 'الساعة الذكية', hint: 'تُلبس في المعصم وتحسب الخطوات والوقت' },
+            { category: 'حيوانات وأشياء', place: 'النظارة الشمسية', hint: 'تحمي العينين من أشعة الشمس الساطعة' },
+            { category: 'حيوانات وأشياء', place: 'الغسالة الأوتوماتيك', hint: 'جهاز منزلي لتنظيف الملابس بالماء والمسحوق' },
+            { category: 'حيوانات وأشياء', place: 'المكنسة الكهربائية', hint: 'تشفط الغبار من السجاد والأرضيات' },
+            { category: 'حيوانات وأشياء', place: 'الكاميرا الاحترافية', hint: 'عدسة، فلاش، والتقاط صور عالية الدقة' },
+            { category: 'حيوانات وأشياء', place: 'المنطاد الهوائي', hint: 'بالون ضخم يحلق في السماء بالهواء الساخن' },
+            { category: 'حيوانات وأشياء', place: 'القطار السريع', hint: 'يسير على قضبان حديدية وينقل مئات الركاب' },
+            { category: 'حيوانات وأشياء', place: 'الدراجة النارية', hint: 'عجلتان، محرك سريع، وخوذة' },
+            { category: 'حيوانات وأشياء', place: 'البوصلة', hint: 'إبرة مغناطيسية تشير دائماً نحو الشمال' },
+            { category: 'حيوانات وأشياء', place: 'المظلة (الشمسية)', hint: 'تحميك من المطر أو الشمس الحارقة' },
+            { category: 'حيوانات وأشياء', place: 'الزرافة', hint: 'أطول حيوان بري وتأكل أوراق الأشجار العالية' },
+            { category: 'حيوانات وأشياء', place: 'الأخطبوط', hint: 'كائن بحري يمتلك ثمانية أذرع' },
+            { category: 'حيوانات وأشياء', place: 'الصقر', hint: 'طائر جارح حاد البصر وسريع الانقضاض' },
+            { category: 'حيوانات وأشياء', place: 'التلسكوب', hint: 'أداة لرصد النجوم والكواكب البعيدة' },
+            { category: 'حيوانات وأشياء', place: 'الميكروويف', hint: 'جهاز مطبخ لتسخين الطعام في ثوانٍ' },
+            { category: 'حيوانات وأشياء', place: 'سماعات البلوتوث', hint: 'توضع في الأذن للاستماع دون أسلاك' },
+            { category: 'حيوانات وأشياء', place: 'حقيبة السفر', hint: 'تُعبأ بالملابس وتُسحب على عجلات في المطار' },
+            { category: 'حيوانات وأشياء', place: 'الكنغر', hint: 'حيوان يقفز ويحمل صغيره في جيب ببطنه' },
+            { category: 'حيوانات وأشياء', place: 'الروبوت (الإنسان الآلي)', hint: 'آلة مبرمجة تنفذ المهام بذكاء اصطناعي' },
+
+            // أفلام ومسلسلات (15 عملاً شهيراً)
+            { category: 'أفلام ومسلسلات', place: 'الكبير أوي', hint: 'مسلسل كوميدي صعيدي في المزاريطة' },
+            { category: 'أفلام ومسلسلات', place: 'الفيل الأزرق', hint: 'فيلم غموض وإثارة نفسي شهير' },
+            { category: 'أفلام ومسلسلات', place: 'عسل أسود', hint: 'فيلم كوميدي عن مصري يعود لبلده بعد غياب طويل' },
+            { category: 'أفلام ومسلسلات', place: 'الناصر صلاح الدين', hint: 'فيلم تاريخي ملحمي شهير' },
+            { category: 'أفلام ومسلسلات', place: 'تايتانيك (Titanic)', hint: 'فيلم عالمي شهير عن سفينة عملاقة في المحيط' },
+            { category: 'أفلام ومسلسلات', place: 'هاري بوتر', hint: 'سلسلة أفلام عن مدرسة السحر والعصا السحرية' },
+            { category: 'أفلام ومسلسلات', place: 'لا كاسا دي بابيل', hint: 'مسلسل إسباني عن سرقة دار السك الملكية وأقنعة' },
+            { category: 'أفلام ومسلسلات', place: 'اللمبي', hint: 'فيلم كوميدي شعبي شهير جداً' },
+            { category: 'أفلام ومسلسلات', place: 'بكار', hint: 'مسلسل كرتوني رمضاني شهير عن طفل نوبي ومعزته' },
+            { category: 'أفلام ومسلسلات', place: 'توم وجيري', hint: 'كرتون كلاسيكي عن مطاردة قط وفأر' },
+            { category: 'أفلام ومسلسلات', place: 'الأسد الملك (The Lion King)', hint: 'فيلم رسوم متحركة شهير عن سيمبا وموفاسا' },
+            { category: 'أفلام ومسلسلات', place: 'صعيدي في الجامعة الأمريكية', hint: 'فيلم كوميدي جامعي شهير' },
+            { category: 'أفلام ومسلسلات', place: 'الاختيار', hint: 'مسلسل وطني درامي شهير' },
+            { category: 'أفلام ومسلسلات', place: 'لعبة الحبار (Squid Game)', hint: 'مسلسل كوري شهير عن تحديات وألعاب بقاء' },
+            { category: 'أفلام ومسلسلات', place: 'إكس لارج', hint: 'فيلم كوميدي إنساني عن شاب رسام يعاني من الوزن الزائد' }
+        ];
+
+        const DETECTIVE_CASES = [
+            {
+                title: 'سرقة لوحة الفجر الذهبي',
+                story: 'اختفت لوحة ثمينة من قاعة العرض الساعة 11 مساءً. انقطعت الكهرباء لمدة دقيقتين فقط، وكان هناك المشتبه بهم في القاعة.',
+                extraClue: 'حارس الأمن لاحظ أن باب الطوارئ فُتح من الداخل أثناء انقطاع الكهرباء.',
+                reason: 'المجرم استغل انقطاع الكهرباء لفتح باب الطوارئ وتمرير اللوحة لشريكه.'
+            },
+            {
+                title: 'اختفاء مفتاح الخزنة السرية',
+                story: 'فُقد مفتاح الخزنة من مكتب المدير بعد اجتماع قصير استمر نصف ساعة، ولم يخرج أحد من الغرفة سوى الحضور.',
+                extraClue: 'عُثر على أثر حبر أزرق على مقبض الدرج القريب من المقعد الثاني.',
+                reason: 'المجرم حاول فتح درج آخر أولاً قبل أن يأخذ المفتاح ويخفيه.'
+            },
+            {
+                title: 'لغز الكأس المكسور',
+                story: 'وُجد كأس الجائزة مكسوراً في غرفة التدريب قبل المباراة بساعة، وكل مشتبه به ادعى أنه كان في مكان آخر.',
+                extraClue: 'المياه المسكوبة بجانب الكأس كانت دافئة رغم مرور وقت طويل على الحادث.',
+                reason: 'المجرم كسر الكأس قبل دقائق قليلة من اكتشافه وحاول إخفاء السبب.'
+            },
+            {
+                title: 'رسالة نصف الليل',
+                story: 'تلقى صاحب المتجر رسالة تحذير غامضة قبل إغلاق المحل، والنسخة الورقية كانت ممزقة في سلة المهملات.',
+                extraClue: 'الورقة الممزقة تحمل نفس نوع الخط الموجود على طابعة المكتب الخلفي.',
+                reason: 'المجرم طبع الرسالة من داخل المكتب نفسه ليوهم الجميع بوجود تهديد خارجي.'
+            },
+            {
+                title: 'سرقة ماسة المتحف الملكي',
+                story: 'اختفت ماسة نادرة من صندوق زجاجي دون أن ينطلق جهاز الإنذار، رغم أن الكاميرات كانت تعمل بشكل طبيعي.',
+                extraClue: 'تبين أن شريط الكاميرا تم استبداله بتسجيل قديم لنفس القاعة قبل الحادث بساعة.',
+                reason: 'المجرم لديه صلاحية الدخول لغرفة المراقبة واستبدل البث المباشر بتسجيل قديم.'
+            },
+            {
+                title: 'اختفاء وصفة المطعم السرية',
+                story: 'فُقد دفتر الوصفات السرية من مطبخ أشهر مطعم في المدينة قبل افتتاح الفرع الجديد بيوم واحد.',
+                extraClue: 'وُجدت آثار دقيق أبيض على مقبض الباب المؤدي إلى مكتب الحسابات.',
+                reason: 'المجرم دخل من المطبخ مباشرة وهو يعمل في تحضير العجين.'
+            },
+            {
+                title: 'لغز القطار الليلي',
+                story: 'اختفت حقيبة دبلوماسية من مقصورة مغلقة في القطار السريع أثناء توقفه في محطة قصيرة.',
+                extraClue: 'نافذة المقصورة كانت مفتوحة من الداخل رغم برودة الطقس الشديدة.',
+                reason: 'المجرم ألقى الحقيبة من النافذة لشخص ينتظره عند المحطة.'
+            },
+            {
+                title: 'سرقة هاتف المبرمج',
+                story: 'اختفى هاتف يحتوي على مشروع تطبيق جديد من قاعة الاجتماعات أثناء استراحة القهوة.',
+                extraClue: 'بلوتوث الهاتف ظل متصلاً بسماعة شخص يجلس في نفس الطابق لمدة 5 دقائق بعد السرقة.',
+                reason: 'المجرم لم يغادر الطابق وكان يحمل الهاتف في جيبه أثناء الاستراحة.'
+            },
+            {
+                title: 'حادثة المختبر المغلق',
+                story: 'انكسرت قارورة تجربة نادرة داخل مختبر الجامعة ليلاً، والباب لم يتعرض لأي كسر.',
+                extraClue: 'سجل الدخول الإلكتروني أظهر استخدام بطاقة زائر دخلت قبل إغلاق المبنى بدقيقتين.',
+                reason: 'المجرم اختبأ داخل المختبر قبل الإغلاق الرسمي ثم نفذ فعلته.'
+            },
+            {
+                title: 'سرقة ساعة الجد الأثرية',
+                story: 'اختفت ساعة جيب ذهبية قديمة من منزل العائلة أثناء حفل عشاء حضره المقربون فقط.',
+                extraClue: 'توقفت ساعة الحائط في الصالة عند الساعة 9:15 بسبب اصطدام شخص بها أثناء التسلل.',
+                reason: 'المجرم غادر مائدة العشاء في تمام الساعة 9:15 بحجة إجراء مكالمة.'
+            },
+            {
+                title: 'اختفاء تذاكر النهائي',
+                story: 'اختفت 4 تذاكر VIP للمباراة النهائية من درج المكتب قبل السفر للملعب بساعتين.',
+                extraClue: 'عُثر على طرف ظرف أبيض ممزق بالقرب من ساحة انتظار السيارات.',
+                reason: 'المجرم أخذ التذاكر ووضعها في سيارته فور وصوله للمكان.'
+            },
+            {
+                title: 'لغز الكاميرا المفقودة',
+                story: 'اختفت كاميرا تصوير غالية الثمن من كواليس تصوير إعلان تجاري أثناء استراحة الغداء.',
+                extraClue: 'حامل الكاميرا الثقيل بقي في مكانه، مما يعني أن السارق أخذ الكاميرا فقط في حقيبة صغيرة.',
+                reason: 'المجرم دخل وخرج بحقيبة ظهر صغيرة دون أن يثير انتباه الأمن.'
+            },
+            {
+                title: 'سرقة خاتم الخطوبة في القصر',
+                story: 'انطفأت أضواء الحديقة أثناء حفل الخطوبة، وعند عودة الإضاءة اختفى الخاتم من فوق الطاولة.',
+                extraClue: 'عُثر على أثر طين رطب من حوض الزهور بجانب طاولة الهدايا.',
+                reason: 'المجرم عبر من وسط حوض الزهور في الظلام ليصل للطاولة بسرعة.'
+            },
+            {
+                title: 'اختفاء ملف المناقصة السري',
+                story: 'تسربت أسعار منافسة لشركة أخرى قبل تقديم المظاريف بساعة واحدة فقط.',
+                extraClue: 'آلة تصوير المستندات كانت لا تزال ساخنة وبها ورقة عالقة من الملف السري.',
+                reason: 'المجرم قام بتصوير الملف قبل مغادرة المكتب بلحظات.'
+            },
+            {
+                title: 'لغز السفينة السياحية',
+                story: 'اختفى عقد لؤلؤ من جناح أحد المسافرين أثناء عرض موسيقي على سطح السفينة.',
+                extraClue: 'بطاقة فتح باب الجناح استُخدمت في نفس وقت ذروة العرض الموسيقي.',
+                reason: 'المجرم غادر العرض بحجة إحضار مشروب وتوجه مباشرة للجناح.'
+            },
+            {
+                title: 'سرقة مخطوطة المكتبة النادرة',
+                story: 'اختفى كتاب تاريخي نادر من قسم المخطوطات رغم وجود كاميرا عند المدخل الرئيسي.',
+                extraClue: 'المخطوطة كانت مخبأة داخل غلاف مجلة رياضية عادية خرج بها أحد الزوار.',
+                reason: 'المجرم وضع المخطوطة داخل مجلته العادية ليمر أمام الأمن دون شك.'
+            },
+            {
+                title: 'لغز الاستوديو الإذاعي',
+                story: 'تم بث تسجيل صوتي غامض على الهواء مباشرة أثناء فترة الأخبار المسائية.',
+                extraClue: 'كلمة المرور تم إدخالها من جهاز التحكم الاحتياطي داخل غرفة الهندسة الصوتية.',
+                reason: 'المجرم دخل غرفة الهندسة الصوتية أثناء انشغال المذيع بالبث.'
+            },
+            {
+                title: 'اختفاء درع البطولة',
+                story: 'اختفى درع الدوري من خزانة النادي الزجاجية صباح يوم الاحتفال الرسمي.',
+                extraClue: 'الزجاج لم يُكسر بل فُكّت مساميره بمفك صغير وُجد خلف الستارة.',
+                reason: 'المجرم خطط للأمر مسبقاً وأحضر مفكاً لفك الإطار بهدوء.'
+            }
+        ];
+
+        const DUO_CARDS = [
+            { word: 'كرة القدم', forbidden: ['ملعب', 'هدف', 'حارس', 'كورة'] },
+            { word: 'رمضان', forbidden: ['صيام', 'إفطار', 'فانوس', 'سحور'] },
+            { word: 'الكمبيوتر', forbidden: ['شاشة', 'كيبورد', 'ماوس', 'لابتوب'] },
+            { word: 'البيتزا', forbidden: ['جبنة', 'إيطاليا', 'عجينة', 'فرن'] },
+            { word: 'الطائرة', forbidden: ['مطار', 'طيار', 'سماء', 'سفر'] },
+            { word: 'الطبيب', forbidden: ['مستشفى', 'دواء', 'مريض', 'سماعة'] },
+            { word: 'البحر', forbidden: ['سمك', 'موج', 'شاطئ', 'مياه'] },
+            { word: 'الساعة', forbidden: ['وقت', 'عقارب', 'دقيقة', 'ثانية'] },
+            { word: 'القهوة', forbidden: ['فنجان', 'كافيين', 'سخنة', 'مقهى'] },
+            { word: 'الامتحان', forbidden: ['اختبار', 'نجاح', 'ورقة', 'مذاكرة'] },
+            { word: 'الموبايل', forbidden: ['شاشة', 'اتصال', 'بطارية', 'تطبيق'] },
+            { word: 'الثلاجة', forbidden: ['برد', 'أكل', 'فريزر', 'مطبخ'] },
+            { word: 'الأهرامات', forbidden: ['مصر', 'الجيزة', 'فراعنة', 'أبو الهول'] },
+            { word: 'الشطرنج', forbidden: ['ملك', 'وزير', 'رقعة', 'حصان'] },
+            { word: 'الشتاء', forbidden: ['مطر', 'برد', 'جاكيت', 'صيف'] },
+            { word: 'المرايا', forbidden: ['صورة', 'وجه', 'زجاج', 'انعكاس'] },
+            { word: 'الكتاب', forbidden: ['قراءة', 'صفحات', 'مكتبة', 'مؤلف'] },
+            { word: 'السيارة', forbidden: ['عجلات', 'سائق', 'بنزين', 'طريق'] },
+            { word: 'النوم', forbidden: ['سرير', 'حلم', 'ليل', 'مخدة'] },
+            { word: 'المدرسة', forbidden: ['طالب', 'معلم', 'فصل', 'سبورة'] },
+            { word: 'الشوكولاتة', forbidden: ['كاكاو', 'حلو', 'بني', 'سكر'] },
+            { word: 'السينما', forbidden: ['فيلم', 'فشار', 'تذكرة', 'شاشة'] },
+            { word: 'الأسد', forbidden: ['غابة', 'ملك', 'زئير', 'حيوان'] },
+            { word: 'الصحراء', forbidden: ['رمل', 'جمل', 'حر', 'ماء'] },
+            { word: 'الزواج', forbidden: ['عريس', 'عروسة', 'فرح', 'خاتم'] },
+            { word: 'الكاميرا', forbidden: ['صورة', 'عدسة', 'فيديو', 'تصوير'] },
+            { word: 'المستشفى', forbidden: ['دكتور', 'مريض', 'علاج', 'إسعاف'] },
+            { word: 'الفلوس', forbidden: ['بنك', 'شراء', 'عملة', 'ثروة'] },
+            { word: 'النجوم', forbidden: ['سماء', 'ليل', 'قمر', 'ضوء'] },
+            { word: 'المفتاح', forbidden: ['باب', 'قفل', 'فتح', 'معدن'] },
+            { word: 'البطيخ', forbidden: ['أحمر', 'صيف', 'بذر', 'فاكهة'] },
+            { word: 'المطار', forbidden: ['طيارة', 'سفر', 'شنطة', 'جواز'] },
+            { word: 'الطبيخ', forbidden: ['مطبخ', 'أكل', 'نار', 'حلة'] },
+            { word: 'الإنترنت', forbidden: ['واي فاي', 'شبكة', 'جوجل', 'موقع'] },
+            { word: 'النظارة', forbidden: ['عين', 'شمس', 'نظر', 'عدسات'] },
+            { word: 'الملاهي', forbidden: ['ألعاب', 'تذكرة', 'مرجيحة', 'أطفال'] },
+            { word: 'البنك', forbidden: ['فلوس', 'حساب', 'قرض', 'خزنة'] },
+            { word: 'الكشري', forbidden: ['عدس', 'مكرونة', 'رز', 'بصل'] },
+            { word: 'الصحافة', forbidden: ['جريدة', 'خبر', 'مقال', 'إعلام'] },
+            { word: 'الحلاقة', forbidden: ['شعر', 'مقص', 'دقن', 'صالون'] },
+            { word: 'الغواصة', forbidden: ['بحر', 'أعماق', 'ماء', 'سفينة'] },
+            { word: 'البركان', forbidden: ['نار', 'حمم', 'جبل', 'انفجار'] },
+            { word: 'المكتبة', forbidden: ['كتب', 'قراءة', 'هدوء', 'رفوف'] },
+            { word: 'السباحة', forbidden: ['ماء', 'حمام', 'بحر', 'عوم'] },
+            { word: 'الهدية', forbidden: ['عيد ميلاد', 'مفاجأة', 'صندوق', 'شريط'] }
+        ];
+
+        const WHO_QUESTIONS = [
+            'مين فينا أكتر واحد بيتأخر في المواعيد؟',
+            'مين فينا ممكن يكسب مليون جنيه ويصرفهم في أسبوع؟',
+            'مين فينا أكتر واحد يضحك في أوقات جدية؟',
+            'مين فينا أكتر واحد ينسى فونه فين؟',
+            'مين فينا أكتر واحد يقدر ينجح في فيلم أكشن؟',
+            'مين فينا أكتر واحد يغير رأيه في دقيقة؟',
+            'مين فينا أكتر واحد يطلب أكل وهو لسه مخلص أكل؟',
+            'مين فينا أكتر واحد يصدق أي إشاعة بسرعة؟',
+            'مين فينا أكتر واحد ينام في أي مكان؟',
+            'مين فينا أكتر واحد يقدر يقنع أي حد بأي حاجة؟',
+            'مين فينا أكتر واحد يعمل دايت ويبوظه في نفس اليوم؟',
+            'مين فينا أكتر واحد يرد على الرسائل بعد 3 أيام؟',
+            'مين فينا أكتر واحد يتوتر في المواقف البسيطة؟',
+            'مين فينا أكتر واحد بيعرف يطبخ أكلات جامدة؟',
+            'مين فينا أكتر واحد بيضيع فلوسه على حاجات ملهاش لازمة؟',
+            'مين فينا أكتر واحد بيكسب في الألعاب بالحظ؟',
+            'مين فينا أكتر واحد صوته عالي لما يتحمس؟',
+            'مين فينا أكتر واحد ينفع يبقى محقق شرطة؟',
+            'مين فينا أكتر واحد بيحب السفر والمغامرات؟',
+            'مين فينا أكتر واحد بيحكي قصص طويلة وفي الآخر ينسى النهاية؟',
+            'مين فينا أكتر واحد مستحيل يصحى من أول منبه؟',
+            'مين فينا أكتر واحد دايماً جاهز لأي خروجة مفاجئة؟',
+            'مين فينا أكتر واحد بيعرف يكتم الأسرار؟',
+            'مين فينا أكتر واحد بيتعصب لما يخسر في أي لعبة؟',
+            'مين فينا أكتر واحد بيقعد على الموبايل بالساعات من غير ما يحس؟',
+            'مين فينا أكتر واحد ممكن ينسى عيد ميلاد أقرب صحابه؟',
+            'مين فينا أكتر واحد بيعمل دوشة لما يتفرج على ماتش كورة؟',
+            'مين فينا أكتر واحد دايماً معاه شاحن أو باور بانك؟',
+            'مين فينا أكتر واحد لو دخل مطبخ يحرق الأكل؟',
+            'مين فينا أكتر واحد بيحب النوم أكتر من الخروج؟',
+            'مين فينا أكتر واحد دايماً بيكسب في النقاشات حتى لو غلطان؟',
+            'مين فينا أكتر واحد يقدر يعيش في جزيرة لوحده؟',
+            'مين فينا أكتر واحد بيصرف فلوسه على الأكل والقهوة؟',
+            'مين فينا أكتر واحد بيفتكر تفاصيل قديمة من سنين؟',
+            'مين فينا أكتر واحد لو مسك مايك يغني وميسكتش؟',
+            'مين فينا أكتر واحد بيخاف من أفلام الرعب؟'
+        ];
+
+        const BOMB_PROMPTS = [
+            'اذكر اسم فاكهة أو خضار ومرر الهاتف!',
+            'اذكر اسم نادي رياضي أو منتخب ومرر الهاتف!',
+            'اذكر دولة عربية ومرر الهاتف!',
+            'اذكر حيوان يعيش في الغابة ومرر الهاتف!',
+            'اذكر وسيلة مواصلات ومرر الهاتف!',
+            'اذكر أكلة شعبية ومرر الهاتف!',
+            'اذكر لوناً ومرر الهاتف!',
+            'اذكر اسم فيلم أو مسلسل ومرر الهاتف!',
+            'اذكر دولة أوروبية أو آسيوية ومرر الهاتف!',
+            'اذكر شيئاً يوجد داخل المطبخ ومرر الهاتف!',
+            'اذكر مهنة أو وظيفة ومرر الهاتف!',
+            'اذكر رياضة أولمبية ومرر الهاتف!',
+            'اذكر مشروباً ساخناً أو بارداً ومرر الهاتف!',
+            'اذكر اسم مدينة مشهورة ومرر الهاتف!',
+            'اذكر شيئاً تأخذه معك في السفر ومرر الهاتف!',
+            'اذكر اسم طائر أو كائن بحري ومرر الهاتف!',
+            'اذكر مادة دراسية ومرر الهاتف!',
+            'اذكر ماركة سيارات أو هواتف ومرر الهاتف!',
+            'اذكر اسم ممثل أو مطرب مشهور ومرر الهاتف!',
+            'اذكر شيئاً يوجد في غرفة النوم ومرر الهاتف!',
+            'اذكر اسم عاصمة دولة ومرر الهاتف!',
+            'اذكر نوع حلوى شرقية أو غربية ومرر الهاتف!',
+            'اذكر لعبة إلكترونية أو رياضية ومرر الهاتف!',
+            'اذكر شيئاً يطير في السماء ومرر الهاتف!',
+            'اذكر أداة يستخدمها الطبيب أو المهندس ومرر الهاتف!',
+            'اذكر اسم نهر أو بحر أو محيط ومرر الهاتف!',
+            'اذكر شيئاً لونه أبيض أو أسود ومرر الهاتف!',
+            'اذكر اسم برنامج أو تطبيق على الهاتف ومرر الهاتف!'
+        ];
+
+        const ARABIC_LETTERS = ['أ', 'ب', 'ت', 'ث', 'ج', 'ح', 'خ', 'د', 'ذ', 'ر', 'ز', 'س', 'ش', 'ص', 'ض', 'ط', 'ظ', 'ع', 'غ', 'ف', 'ق', 'ك', 'ل', 'م', 'ن', 'هـ', 'و', 'ي'];
+
+        /* =========================================================
+           الدوال الأساسية: الحفظ، الصوت، التنقل، التنبيهات، والمؤقتات
+           ========================================================= */
+        function ensureAudioContext() {
+            try {
+                if (!audioCtx) {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContextClass) {
+                        audioCtx = new AudioContextClass();
+                    }
+                }
+                if (audioCtx && audioCtx.state === 'suspended') {
+                    audioCtx.resume().catch(() => {});
+                }
+            } catch (e) {
+                audioCtx = null;
+            }
+        }
+
+        function playSound(type = 'click') {
+            if (!soundEnabled) return;
+            try {
+                ensureAudioContext();
+                if (!audioCtx) return;
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'success') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.setValueAtTime(659.25, now + 0.08);
+                    osc.frequency.setValueAtTime(783.99, now + 0.16);
+                    gain.gain.setValueAtTime(0.14, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+                    osc.start(now);
+                    osc.stop(now + 0.33);
+                } else if (type === 'boom') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(160, now);
+                    osc.frequency.exponentialRampToValueAtTime(42, now + 0.45);
+                    gain.gain.setValueAtTime(0.22, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
+                    osc.start(now);
+                    osc.stop(now + 0.5);
+                } else if (type === 'tick') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(880, now);
+                    gain.gain.setValueAtTime(0.07, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+                    osc.start(now);
+                    osc.stop(now + 0.07);
+                } else {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(440, now);
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+                    osc.start(now);
+                    osc.stop(now + 0.09);
+                }
+            } catch (e) {
+                console.warn('تعذر تشغيل الصوت:', e);
+            }
+        }
+
+        function updateSoundBtn() {
+            const label = document.getElementById('soundLabel');
+            if (label) {
+                label.textContent = soundEnabled ? 'الصوت' : 'مكتوم';
+            }
+            const btn = document.getElementById('soundToggleBtn');
+            if (btn && btn.firstChild && btn.firstChild.nodeType === Node.TEXT_NODE) {
+                btn.firstChild.nodeValue = soundEnabled ? '🔊 ' : '🔇 ';
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            saveStateToStorage();
+            updateSoundBtn();
+            if (soundEnabled) playSound('click');
+            showToast(soundEnabled ? 'تم تشغيل المؤثرات الصوتية' : 'تم كتم الصوت', soundEnabled ? '🔊' : '🔇');
+        }
+
+        let toastTimer = null;
+        function showToast(message, icon = '✨') {
+            const box = document.getElementById('toastBox');
+            if (!box) return;
+            box.textContent = `${icon} ${message}`;
+            box.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.remove('show');
+            }, 2400);
+        }
+
+        function askConfirm(title, message, icon = '⚠️') {
+            return new Promise((resolve) => {
+                const modal = document.getElementById('confirmModal');
+                const titleEl = document.getElementById('confirmTitle');
+                const msgEl = document.getElementById('confirmMessage');
+                const iconEl = document.getElementById('confirmIcon');
+                const yesBtn = document.getElementById('confirmYesBtn');
+                const noBtn = document.getElementById('confirmNoBtn');
+
+                if (!modal || !yesBtn || !noBtn) {
+                    resolve(true);
+                    return;
+                }
+
+                iconEl.textContent = icon;
+                titleEl.textContent = title;
+                msgEl.textContent = message;
+                modal.classList.remove('hidden');
+
+                const cleanup = (result) => {
+                    modal.classList.add('hidden');
+                    yesBtn.onclick = null;
+                    noBtn.onclick = null;
+                    resolve(result);
+                };
+
+                yesBtn.onclick = () => cleanup(true);
+                noBtn.onclick = () => cleanup(false);
+            });
+        }
+
+        function clearAllTimers() {
+            roundSessionActive = false;
+            if (spyGameData.timer) { clearInterval(spyGameData.timer); spyGameData.timer = null; }
+            if (duoGameData.timer) { clearInterval(duoGameData.timer); duoGameData.timer = null; }
+            if (reflexData.timeout) { clearTimeout(reflexData.timeout); reflexData.timeout = null; }
+            if (reflexData.nextTurnTimeout) { clearTimeout(reflexData.nextTurnTimeout); reflexData.nextTurnTimeout = null; }
+            if (bombData.tickInterval) { clearInterval(bombData.tickInterval); bombData.tickInterval = null; }
+            if (bombData.explodeTimeout) { clearTimeout(bombData.explodeTimeout); bombData.explodeTimeout = null; }
+            if (categoriesData.timer) { clearInterval(categoriesData.timer); categoriesData.timer = null; }
+        }
+
+        function goHome() {
+            playSound('click');
+            clearAllTimers();
+            if (players.length >= 2) {
+                openLobby();
+            } else {
+                renderPlayersSetupList();
+                showScreen('setupScreen');
+            }
+        }
+
+        function backToPlayers() {
+            playSound('click');
+            clearAllTimers();
+            renderPlayersSetupList();
+            showScreen('setupScreen');
+        }
+
+        const ALL_SCREENS = [
+            'setupScreen',
+            'lobbyScreen',
+            'passScreen',
+            'spyRoundScreen',
+            'detectiveRoundScreen',
+            'duoGameScreen',
+            'whoGameScreen',
+            'reflexGameScreen',
+            'bombGameScreen',
+            'categoriesGameScreen'
+        ];
+
+        function showScreen(screenId) {
+            ALL_SCREENS.forEach((id) => {
+                const el = document.getElementById(id);
+                if (el) {
+                    if (id === screenId) el.classList.remove('hidden');
+                    else el.classList.add('hidden');
+                }
+            });
+
+            const homeBtn = document.getElementById('homeBtn');
+            const topScoreStrip = document.getElementById('topScoreStrip');
+            const isInGame = screenId !== 'setupScreen' && screenId !== 'lobbyScreen';
+
+            if (homeBtn) {
+                if (screenId === 'setupScreen') homeBtn.classList.add('hidden');
+                else homeBtn.classList.remove('hidden');
+            }
+
+            if (topScoreStrip) {
+                if (isInGame && players.length > 0) {
+                    renderTopScoreStrip();
+                    topScoreStrip.classList.remove('hidden');
+                } else {
+                    topScoreStrip.classList.add('hidden');
+                }
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderTopScoreStrip() {
+            const container = document.getElementById('topScoreStripItems');
+            if (!container) return;
+            container.innerHTML = '';
+            const maxScore = Math.max(0, ...players.map(p => Number(p.score) || 0));
+
+            players.forEach((p) => {
+                const pill = document.createElement('div');
+                const isLeader = maxScore > 0 && p.score === maxScore;
+                pill.className = `score-pill ${isLeader ? 'leader' : ''}`;
+
+                const nameSpan = document.createElement('span');
+                nameSpan.textContent = p.name;
+
+                const valSpan = document.createElement('span');
+                valSpan.className = 'score-pill-val';
+                valSpan.textContent = `${p.score}`;
+
+                pill.appendChild(nameSpan);
+                pill.appendChild(valSpan);
+                container.appendChild(pill);
+            });
+        }
+
+        function addScoreToPlayer(playerName, delta = 1) {
+            const target = players.find(p => p.name === playerName);
+            if (!target) return;
+            target.score = Math.max(0, (Number(target.score) || 0) + Number(delta || 0));
+            saveStateToStorage();
+            renderLiveScoreboard();
+            renderTopScoreStrip();
+            if (teamsEnabled) renderTeamsUI();
+        }
+
+        function renderPlayersSetupList() {
+            const listEl = document.getElementById('playersList');
+            const badgeEl = document.getElementById('playersCountBadge');
+            const startBtn = document.getElementById('startLobbyBtn');
+
+            if (badgeEl) {
+                badgeEl.textContent = `${players.length} / 8 لاعبين`;
+            }
+
+            if (listEl) {
+                listEl.innerHTML = '';
+                players.forEach((p, idx) => {
+                    const card = document.createElement('div');
+                    card.className = 'flex items-center justify-between px-3-5 py-2-5 rounded-xl bg-slate-900 border';
+
+                    const info = document.createElement('div');
+                    info.className = 'flex items-center gap-2';
+                    const numBadge = document.createElement('span');
+                    numBadge.className = 'text-xs font-black px-2 py-0-5 rounded-full bg-slate-800 text-indigo-300';
+                    numBadge.textContent = `${idx + 1}`;
+
+                    const nameSpan = document.createElement('span');
+                    nameSpan.className = 'text-sm font-extrabold text-white';
+                    nameSpan.textContent = p.name;
+
+                    info.appendChild(numBadge);
+                    info.appendChild(nameSpan);
+
+                    const delBtn = document.createElement('button');
+                    delBtn.className = 'btn-3d px-2-5 py-1 rounded-lg text-xs font-bold text-rose-300';
+                    delBtn.style.background = 'rgba(244, 63, 94, 0.15)';
+                    delBtn.textContent = 'حذف';
+                    delBtn.onclick = () => removePlayer(idx);
+
+                    card.appendChild(info);
+                    card.appendChild(delBtn);
+                    listEl.appendChild(card);
+                });
+            }
+
+            if (startBtn) {
+                if (players.length < 2) {
+                    startBtn.textContent = `أضف لاعبين على الأقل للبدء (${players.length}/2)`;
+                    startBtn.style.opacity = '0.65';
+                } else {
+                    startBtn.textContent = `دخول ساحة الألعاب (${players.length} لاعبين) ←`;
+                    startBtn.style.opacity = '1';
+                }
+            }
+        }
+
+        function addPlayer() {
+            const input = document.getElementById('playerNameInput');
+            if (!input) return;
+            const cleanName = input.value.trim().slice(0, 20);
+            if (!cleanName) {
+                showToast('اكتب اسم اللاعب أولاً', '✍️');
+                return;
+            }
+            if (players.length >= 8) {
+                showToast('الحد الأقصى هو 8 لاعبين', '⚠️');
+                return;
+            }
+            if (players.some(p => p.name === cleanName)) {
+                showToast('هذا الاسم مضاف بالفعل', '⚠️');
+                return;
+            }
+
+            playSound('click');
+            players.push({
+                name: cleanName,
+                score: 0,
+                team: players.length % 2 === 0 ? 'blue' : 'red'
+            });
+            input.value = '';
+            saveStateToStorage();
+            renderPlayersSetupList();
+        }
+
+        function removePlayer(index) {
+            if (index < 0 || index >= players.length) return;
+            playSound('click');
+            players.splice(index, 1);
+            saveStateToStorage();
+            renderPlayersSetupList();
+        }
+
+        function openLobby() {
+            if (!Array.isArray(players) || players.length < 2) {
+                showToast('يجب إضافة لاعبين (2) على الأقل لدخول الساحة', '👥');
+                renderPlayersSetupList();
+                showScreen('setupScreen');
+                return;
+            }
+            clearAllTimers();
+            renderLiveScoreboard();
+            renderTeamsUI();
+            showScreen('lobbyScreen');
+        }
+
+        function renderLiveScoreboard() {
+            const board = document.getElementById('liveScoreboard');
+            if (!board) return;
+            board.innerHTML = '';
+
+            const sorted = [...players].sort((a, b) => (b.score || 0) - (a.score || 0));
+            const topScore = sorted.length > 0 ? sorted[0].score : 0;
+
+            sorted.forEach((p, idx) => {
+                const row = document.createElement('div');
+                row.className = 'flex items-center justify-between px-3 py-2 rounded-xl bg-slate-900 border';
+
+                const left = document.createElement('div');
+                left.className = 'flex items-center gap-2';
+
+                const crown = document.createElement('span');
+                crown.className = 'text-xs font-black';
+                crown.textContent = topScore > 0 && p.score === topScore ? '👑' : `#${idx + 1}`;
+
+                const nameEl = document.createElement('span');
+                nameEl.className = 'text-sm font-extrabold text-white';
+                nameEl.textContent = p.name;
+
+                left.appendChild(crown);
+                left.appendChild(nameEl);
+
+                const scoreBadge = document.createElement('span');
+                scoreBadge.className = 'text-xs font-black px-2-5 py-1 rounded-full text-amber-300';
+                scoreBadge.style.background = 'rgba(245, 158, 11, 0.16)';
+                scoreBadge.textContent = `${p.score} نقطة`;
+
+                row.appendChild(left);
+                row.appendChild(scoreBadge);
+                board.appendChild(row);
+            });
+        }
+
+        async function resetAllScores() {
+            playSound('click');
+            const ok = await askConfirm('تصفير جميع النقاط', 'هل تريد إعادة نقاط جميع اللاعبين إلى صفر؟', '🔄');
+            if (!ok) return;
+            players.forEach(p => { p.score = 0; });
+            saveStateToStorage();
+            renderLiveScoreboard();
+            renderTopScoreStrip();
+            renderTeamsUI();
+            showToast('تم تصفير جميع النقاط', '🔄');
+        }
+
+        function toggleTeamsMode() {
+            playSound('click');
+            teamsEnabled = !teamsEnabled;
+            saveStateToStorage();
+            renderTeamsUI();
+        }
+
+        function autoBalanceTeams() {
+            playSound('click');
+            players.forEach((p, idx) => {
+                p.team = idx % 2 === 0 ? 'blue' : 'red';
+            });
+            saveStateToStorage();
+            renderTeamsUI();
+            showToast('تم توزيع الفرق تلقائياً', '🔀');
+        }
+
+        function renderTeamsUI() {
+            const btn = document.getElementById('toggleTeamsBtn');
+            const panel = document.getElementById('teamsPanel');
+            const blueBox = document.getElementById('blueTeamMembers');
+            const redBox = document.getElementById('redTeamMembers');
+            const blueScoreEl = document.getElementById('blueTeamScoreBadge');
+            const redScoreEl = document.getElementById('redTeamScoreBadge');
+
+            if (btn) {
+                btn.textContent = teamsEnabled ? 'إخفاء الفرق' : 'تفعيل الفرق';
+            }
+            if (panel) {
+                if (teamsEnabled) panel.classList.remove('hidden');
+                else panel.classList.add('hidden');
+            }
+            if (!blueBox || !redBox) return;
+
+            blueBox.innerHTML = '';
+            redBox.innerHTML = '';
+            let blueSum = 0;
+            let redSum = 0;
+
+            players.forEach((p) => {
+                const chip = document.createElement('button');
+                chip.className = 'btn-3d px-2-5 py-1 rounded-lg text-xs font-bold text-white bg-slate-800 border';
+                chip.textContent = p.name;
+                chip.onclick = () => {
+                    playSound('click');
+                    p.team = p.team === 'blue' ? 'red' : 'blue';
+                    saveStateToStorage();
+                    renderTeamsUI();
+                };
+
+                if (p.team === 'red') {
+                    redSum += Number(p.score) || 0;
+                    redBox.appendChild(chip);
+                } else {
+                    blueSum += Number(p.score) || 0;
+                    blueBox.appendChild(chip);
+                }
+            });
+
+            if (blueScoreEl) blueScoreEl.textContent = `${blueSum}`;
+            if (redScoreEl) redScoreEl.textContent = `${redSum}`;
+        }
+
+        function startPassQueue(queue, onComplete) {
+            passQueue = Array.isArray(queue) ? queue : [];
+            currentPassIndex = 0;
+            window._onPassComplete = typeof onComplete === 'function' ? onComplete : null;
+
+            if (passQueue.length === 0) {
+                if (window._onPassComplete) window._onPassComplete();
+                return;
+            }
+            renderPassTurn();
+            showScreen('passScreen');
+        }
+
+        function renderPassTurn() {
+            const item = passQueue[currentPassIndex];
+            if (!item) return;
+
+            document.getElementById('passPlayerName').textContent = item.playerName;
+            document.getElementById('passBtnPlayerName').textContent = item.playerName;
+            document.getElementById('roleSecretCard').classList.add('hidden');
+            document.getElementById('revealRoleBtn').classList.remove('hidden');
+        }
+
+        function revealCurrentPassRole() {
+            const item = passQueue[currentPassIndex];
+            if (!item) return;
+            playSound('click');
+
+            const badge = document.getElementById('secretRoleBadge');
+            const title = document.getElementById('secretRoleTitle');
+            const desc = document.getElementById('secretRoleDesc');
+
+            badge.textContent = item.badgeText || 'دورك السري';
+            badge.style.background = item.badgeBg || 'rgba(99, 102, 241, 0.25)';
+            badge.style.color = item.badgeColor || '#c7d2fe';
+            title.textContent = item.title || '';
+            desc.textContent = item.desc || '';
+
+            document.getElementById('revealRoleBtn').classList.add('hidden');
+            document.getElementById('roleSecretCard').classList.remove('hidden');
+        }
+
+        function advancePassQueue() {
+            playSound('click');
+            currentPassIndex++;
+            if (currentPassIndex < passQueue.length) {
+                renderPassTurn();
+            } else {
+                const cb = window._onPassComplete;
+                window._onPassComplete = null;
+                if (cb) cb();
+            }
+        }
+
+        /* =========================================================
+           1. لعبة اكشف الجاسوس
+           ========================================================= */
+        function startSpyGame() {
+            playSound('click');
+            if (!Array.isArray(players) || players.length < 3) {
+                showToast('لعبة الجاسوس تحتاج 3 لاعبين على الأقل', '🕵️‍♂️');
+                return;
+            }
+            clearAllTimers();
+
+            const wordObj = pickNonRepeating(SPY_WORDS, spyGameData.usedWords, (w) => w.place);
+            if (!wordObj) return;
+            const spyIndex = Math.floor(Math.random() * players.length);
+
+            spyGameData.spyName = players[spyIndex].name;
+            spyGameData.place = wordObj.place;
+            spyGameData.category = wordObj.category;
+            spyGameData.timeLeft = spyGameData.duration;
+            spyGameData.paused = false;
+            spyGameData.voterIndex = 0;
+            spyGameData.votes = [];
+            spyGameData.spyGuessChoice = '';
+            spyGameData.spyGuessCorrect = false;
+
+            const queue = players.map((p) => {
+                if (p.name === spyGameData.spyName) {
+                    return {
+                        playerName: p.name,
+                        badgeText: '🕵️‍♂️ أنت الجاسوس',
+                        badgeBg: 'rgba(244, 63, 94, 0.25)',
+                        badgeColor: '#fecdd3',
+                        title: 'حاول معرفة الكلمة السرية!',
+                        desc: `الفئة هي: (${wordObj.category}) — استمع للأسئلة والأجوبة واخمن الكلمة دون أن يكتشفوك.`
+                    };
+                }
+                return {
+                    playerName: p.name,
+                    badgeText: `✅ مواطن • ${wordObj.category}`,
+                    badgeBg: 'rgba(16, 185, 129, 0.22)',
+                    badgeColor: '#a7f3d0',
+                    title: wordObj.place,
+                    desc: `تلميح: ${wordObj.hint}`
+                };
+            });
+
+            startPassQueue(queue, () => {
+                document.getElementById('spyVotingBox').classList.add('hidden');
+                document.getElementById('spyGuessBox').classList.add('hidden');
+                document.getElementById('spyResultBox').classList.add('hidden');
+                updateSpyTimerDisplay();
+                showScreen('spyRoundScreen');
+                roundSessionActive = true;
+
+                spyGameData.timer = setInterval(() => {
+                    if (!roundSessionActive || spyGameData.paused) return;
+                    spyGameData.timeLeft--;
+                    updateSpyTimerDisplay();
+                    if (spyGameData.timeLeft <= 5 && spyGameData.timeLeft > 0) playSound('tick');
+                    if (spyGameData.timeLeft <= 0) {
+                        openSpyVoting();
+                    }
+                }, 1000);
+            });
+        }
+
+        function setSpyDuration(seconds) {
+            playSound('click');
+            spyGameData.duration = seconds;
+            spyGameData.timeLeft = seconds;
+            spyGameData.paused = false;
+            updateSpyTimerDisplay();
+            showToast(`تم ضبط وقت الجولة على ${seconds / 60} دقائق`, '⏱️');
+        }
+
+        function toggleSpyTimer() {
+            playSound('click');
+            spyGameData.paused = !spyGameData.paused;
+            showToast(spyGameData.paused ? 'تم إيقاف المؤقت' : 'تم استئناف المؤقت', '⏸️');
+        }
+
+        function updateSpyTimerDisplay() {
+            const safeSec = Math.max(0, spyGameData.timeLeft);
+            const mins = String(Math.floor(safeSec / 60)).padStart(2, '0');
+            const secs = String(safeSec % 60).padStart(2, '0');
+            const el = document.getElementById('spyTimer');
+            if (el) el.textContent = `${mins}:${secs}`;
+        }
+
+        function openSpyVoting() {
+            clearInterval(spyGameData.timer);
+            spyGameData.timer = null;
+            roundSessionActive = false;
+            playSound('click');
+
+            spyGameData.voterIndex = 0;
+            spyGameData.votes = [];
+            document.getElementById('spyResultBox').classList.add('hidden');
+            document.getElementById('spyGuessBox').classList.add('hidden');
+            document.getElementById('spyVotingBox').classList.remove('hidden');
+            renderNextSpyVoter();
+        }
+
+        function renderNextSpyVoter() {
+            if (spyGameData.voterIndex >= players.length) {
+                document.getElementById('spyVotingBox').classList.add('hidden');
+                openSpyWordGuess();
+                return;
+            }
+
+            const voter = players[spyGameData.voterIndex];
+            document.getElementById('spyVoterName').textContent = voter.name;
+            const targetsBox = document.getElementById('spyVoteTargets');
+            targetsBox.innerHTML = '';
+
+            players.forEach((candidate) => {
+                if (candidate.name === voter.name) return;
+                const btn = document.createElement('button');
+                btn.className = 'btn-3d bg-slate-800 border py-2-5 px-3 rounded-xl text-xs font-extrabold text-white';
+                btn.textContent = candidate.name;
+                btn.onclick = () => {
+                    playSound('click');
+                    const isCorrect = candidate.name === spyGameData.spyName;
+                    if (isCorrect) {
+                        addScoreToPlayer(voter.name, 1);
+                    }
+                    spyGameData.votes.push({
+                        voter: voter.name,
+                        choice: candidate.name,
+                        correct: isCorrect
+                    });
+                    spyGameData.voterIndex++;
+                    renderNextSpyVoter();
+                };
+                targetsBox.appendChild(btn);
+            });
+        }
+
+        function openSpyWordGuess() {
+            playSound('click');
+            document.getElementById('spyGuessPlayerName').textContent = spyGameData.spyName;
+            const optsBox = document.getElementById('spyGuessOptions');
+            optsBox.innerHTML = '';
+
+            const sameCategory = SPY_WORDS.filter(w => w.category === spyGameData.category && w.place !== spyGameData.place);
+            const fallbackPool = SPY_WORDS.filter(w => w.place !== spyGameData.place);
+            const pool = sameCategory.length >= 5 ? sameCategory : fallbackPool;
+            const shuffledDistractors = [...pool].sort(() => Math.random() - 0.5).slice(0, 5).map(w => w.place);
+            const choices = [spyGameData.place, ...shuffledDistractors].sort(() => Math.random() - 0.5);
+
+            choices.forEach((choiceWord) => {
+                const btn = document.createElement('button');
+                btn.className = 'btn-3d bg-slate-800 border py-2-5 px-3 rounded-xl text-xs font-extrabold text-white';
+                btn.textContent = choiceWord;
+                btn.onclick = () => {
+                    const correct = choiceWord === spyGameData.place;
+                    spyGameData.spyGuessChoice = choiceWord;
+                    spyGameData.spyGuessCorrect = correct;
+                    if (correct) {
+                        addScoreToPlayer(spyGameData.spyName, 1);
+                        playSound('success');
+                    } else {
+                        playSound('click');
+                    }
+                    document.getElementById('spyGuessBox').classList.add('hidden');
+                    finalizeSpyResult();
+                };
+                optsBox.appendChild(btn);
+            });
+
+            document.getElementById('spyGuessBox').classList.remove('hidden');
+        }
+
+        function finalizeSpyResult() {
+            document.getElementById('revealedSpyCategory').textContent = spyGameData.category;
+            document.getElementById('revealedSpyName').textContent = spyGameData.spyName;
+            document.getElementById('revealedSpyPlace').textContent = spyGameData.place;
+
+            const guessBadge = document.getElementById('spyGuessOutcomeBadge');
+            if (spyGameData.spyGuessCorrect) {
+                guessBadge.style.background = 'rgba(16, 185, 129, 0.16)';
+                guessBadge.style.color = '#a7f3d0';
+                guessBadge.textContent = `🎯 الجاسوس اختار (${spyGameData.spyGuessChoice}) بشكل صحيح وحصل على +1 نقطة!`;
+            } else {
+                guessBadge.style.background = 'rgba(244, 63, 94, 0.16)';
+                guessBadge.style.color = '#fecdd3';
+                guessBadge.textContent = `❌ الجاسوس اختار (${spyGameData.spyGuessChoice}) ولم يصب (+0 نقطة للجاسوس).`;
+            }
+
+            const summaryBox = document.getElementById('spyVotesSummary');
+            summaryBox.innerHTML = '<div class="font-extrabold text-amber-300 mb-1">ملخص أصوات اللاعبين:</div>';
+            spyGameData.votes.forEach((v) => {
+                const line = document.createElement('div');
+                line.textContent = `• ${v.voter} صوّت لـ (${v.choice}) ${v.correct ? '✅ (+1)' : '❌'}`;
+                summaryBox.appendChild(line);
+            });
+
+            document.getElementById('spyResultBox').classList.remove('hidden');
+        }
+
+        /* =========================================================
+           2. لعبة المتهم والمحقق
+           ========================================================= */
+        function startDetectiveGame() {
+            playSound('click');
+            if (!Array.isArray(players) || players.length < 3) {
+                showToast('لعبة المتهم والمحقق تحتاج 3 لاعبين على الأقل', '⚖️');
+                return;
+            }
+            clearAllTimers();
+            detectiveRoundAwarded = false;
+
+            const caseObj = pickNonRepeating(DETECTIVE_CASES, detectiveGameData.usedCases, (c) => c.title);
+            if (!caseObj) return;
+            const shuffledPlayers = [...players].sort(() => Math.random() - 0.5);
+            const investigator = shuffledPlayers[0].name;
+            const culprit = shuffledPlayers[1].name;
+
+            detectiveGameData.investigatorName = investigator;
+            detectiveGameData.culpritName = culprit;
+            detectiveGameData.currentCase = caseObj;
+
+            const queue = players.map((p) => {
+                if (p.name === investigator) {
+                    return {
+                        playerName: p.name,
+                        badgeText: '🕵️ المحقق الرئيسي',
+                        badgeBg: 'rgba(245, 158, 11, 0.25)',
+                        badgeColor: '#fde68a',
+                        title: caseObj.title,
+                        desc: 'أنت المحقق! اطرح الأسئلة على المشتبه بهم وافضح المجرم الحقيقي.'
+                    };
+                }
+                if (p.name === culprit) {
+                    return {
+                        playerName: p.name,
+                        badgeText: '😈 المجرم السري',
+                        badgeBg: 'rgba(244, 63, 94, 0.25)',
+                        badgeColor: '#fecdd3',
+                        title: `أنت المجرم في: ${caseObj.title}`,
+                        desc: `السبب الحقيقي: ${caseObj.reason} — راوغ المحقق ولا تكشف نفسك!`
+                    };
+                }
+                return {
+                    playerName: p.name,
+                    badgeText: '👤 مشتبه به بريء',
+                    badgeBg: 'rgba(14, 165, 233, 0.22)',
+                    badgeColor: '#bae6fd',
+                    title: `مشتبه به في: ${caseObj.title}`,
+                    desc: 'أنت بريء، ساعد المحقق بذكاء وأثبت براءتك.'
+                };
+            });
+
+            startPassQueue(queue, () => {
+                document.getElementById('detectiveInvestigatorBadge').textContent = `المحقق: ${investigator}`;
+                document.getElementById('detectiveCaseTitle').textContent = caseObj.title;
+                document.getElementById('detectiveCaseStory').textContent = caseObj.story;
+                document.getElementById('detectiveClueBox').classList.add('hidden');
+                document.getElementById('detectiveClueBox').textContent = `🔎 دليل إضافي: ${caseObj.extraClue}`;
+                document.getElementById('detectiveAccuseBox').classList.add('hidden');
+                document.getElementById('detectiveSolutionBox').classList.add('hidden');
+                showScreen('detectiveRoundScreen');
+            });
+        }
+
+        function revealDetectiveClue() {
+            playSound('click');
+            document.getElementById('detectiveClueBox').classList.remove('hidden');
+        }
+
+        function openDetectiveAccusation() {
+            if (detectiveRoundAwarded) {
+                showToast('تم حسم القضية واحتساب النقاط بالفعل', 'ℹ️');
+                return;
+            }
+            playSound('click');
+            const box = document.getElementById('detectiveSuspectButtons');
+            box.innerHTML = '';
+
+            players.forEach((p) => {
+                if (p.name === detectiveGameData.investigatorName) return;
+                const btn = document.createElement('button');
+                btn.className = 'btn-3d bg-slate-800 border py-2-5 px-3 rounded-xl text-xs font-extrabold text-white';
+                btn.textContent = `اتهام ${p.name}`;
+                btn.onclick = () => resolveDetectiveAccusation(p.name);
+                box.appendChild(btn);
+            });
+
+            document.getElementById('detectiveAccuseBox').classList.remove('hidden');
+        }
+
+        function resolveDetectiveAccusation(accusedName) {
+            if (detectiveRoundAwarded) return;
+            detectiveRoundAwarded = true;
+            document.getElementById('detectiveAccuseBox').classList.add('hidden');
+
+            const isRight = accusedName === detectiveGameData.culpritName;
+            const verdictEl = document.getElementById('detectiveVerdictText');
+
+            if (isRight) {
+                playSound('success');
+                addScoreToPlayer(detectiveGameData.investigatorName, 2);
+                verdictEl.className = 'text-sm font-black mb-1-5 text-emerald-300';
+                verdictEl.textContent = `🎉 أصاب المحقق (${detectiveGameData.investigatorName}) وحصل على +2 نقطة!`;
+            } else {
+                playSound('boom');
+                addScoreToPlayer(detectiveGameData.culpritName, 2);
+                verdictEl.className = 'text-sm font-black mb-1-5 text-rose-300';
+                verdictEl.textContent = `😈 اتهام خاطئ لـ (${accusedName})! المجرم (${detectiveGameData.culpritName}) حصل على +2 نقطة!`;
+            }
+
+            document.getElementById('revealedCulpritName').textContent = detectiveGameData.culpritName;
+            document.getElementById('detectiveCaseReason').textContent = detectiveGameData.currentCase.reason;
+            document.getElementById('detectiveSolutionBox').classList.remove('hidden');
+        }
+
+        /* =========================================================
+           3. لعبة تحدي المثنى
+           ========================================================= */
+        function startDuoGame() {
+            playSound('click');
+            if (!Array.isArray(players) || players.length < 3) {
+                showToast('لعبة تحدي المثنى تحتاج 3 لاعبين على الأقل', '🗣️');
+                return;
+            }
+            clearAllTimers();
+
+            const safeIdx = duoGameData.pairIndex % players.length;
+            const p1 = players[safeIdx];
+            const p2 = players[(safeIdx + 1) % players.length];
+            duoGameData.pairIndex = (safeIdx + 1) % players.length;
+            duoGameData.currentExplainer = p1.name;
+            duoGameData.currentGuesser = p2.name;
+            duoGameData.timeLeft = 60;
+            duoGameData.score = 0;
+            duoGameData.skipped = 0;
+
+            document.getElementById('duoPairLabel').textContent = `الشارح: ${p1.name} ← المخمّن: ${p2.name}`;
+            document.getElementById('duoTimer').textContent = '60s';
+            document.getElementById('duoRoundScore').textContent = '0';
+            document.getElementById('duoRoundSkipped').textContent = '0';
+
+            loadNextDuoCard();
+            showScreen('duoGameScreen');
+            roundSessionActive = true;
+
+            duoGameData.timer = setInterval(() => {
+                if (!roundSessionActive) return;
+                duoGameData.timeLeft--;
+                document.getElementById('duoTimer').textContent = `${Math.max(0, duoGameData.timeLeft)}s`;
+                if (duoGameData.timeLeft <= 5 && duoGameData.timeLeft > 0) playSound('tick');
+                if (duoGameData.timeLeft <= 0) {
+                    clearInterval(duoGameData.timer);
+                    duoGameData.timer = null;
+                    roundSessionActive = false;
+                    playSound('boom');
+                    showToast(`انتهى وقت الثنائي! نقاط الجولة: ${duoGameData.score}`, '⏰');
+                }
+            }, 1000);
+        }
+
+        function loadNextDuoCard() {
+            const card = pickNonRepeating(DUO_CARDS, duoGameData.usedWords, (c) => c.word);
+            if (!card) return;
+            document.getElementById('duoTargetWord').textContent = card.word;
+
+            const forbidBox = document.getElementById('duoForbiddenList');
+            forbidBox.innerHTML = '';
+            card.forbidden.forEach((fw) => {
+                const span = document.createElement('span');
+                span.className = 'px-2-5 py-1 rounded-lg text-xs font-extrabold text-rose-200';
+                span.style.background = 'rgba(244, 63, 94, 0.18)';
+                span.textContent = fw;
+                forbidBox.appendChild(span);
+            });
+        }
+
+        function duoCorrectWord() {
+            if (!roundSessionActive) return;
+            playSound('success');
+            duoGameData.score++;
+            addScoreToPlayer(duoGameData.currentExplainer, 1);
+            document.getElementById('duoRoundScore').textContent = `${duoGameData.score}`;
+            loadNextDuoCard();
+        }
+
+        function duoSkipWord() {
+            if (!roundSessionActive) return;
+            playSound('click');
+            duoGameData.skipped++;
+            document.getElementById('duoRoundSkipped').textContent = `${duoGameData.skipped}`;
+            loadNextDuoCard();
+        }
+
+        /* =========================================================
+           4. لعبة مين فينا؟
+           ========================================================= */
+        function startWhoGame() {
+            playSound('click');
+            if (!Array.isArray(players) || players.length < 3) {
+                showToast('لعبة مين فينا؟ تحتاج 3 لاعبين على الأقل', '🤔');
+                return;
+            }
+            clearAllTimers();
+            renderWhoButtons();
+            nextWhoQuestion();
+            showScreen('whoGameScreen');
+        }
+
+        function nextWhoQuestion() {
+            playSound('click');
+            const q = pickNonRepeating(WHO_QUESTIONS, usedWhoQuestions);
+            if (!q) return;
+            document.getElementById('whoQuestionText').textContent = q;
+        }
+
+        function renderWhoButtons() {
+            const box = document.getElementById('whoPlayersButtons');
+            box.innerHTML = '';
+            players.forEach((p) => {
+                const btn = document.createElement('button');
+                btn.className = 'btn-3d bg-slate-800 border py-3 px-3 rounded-xl text-sm font-extrabold text-white';
+                btn.textContent = `${p.name} (+1)`;
+                btn.onclick = () => {
+                    playSound('success');
+                    addScoreToPlayer(p.name, 1);
+                    showToast(`+1 نقطة لـ ${p.name}`, '🎉');
+                    nextWhoQuestion();
+                };
+                box.appendChild(btn);
+            });
+        }
+
+        /* =========================================================
+           5. لعبة تحدي البرق (سرعة البديهة)
+           ========================================================= */
+        function startReflexGame() {
+            playSound('click');
+            if (!Array.isArray(players) || players.length < 2) {
+                showToast('أضف لاعبين على الأقل أولاً', '⚠️');
+                return;
+            }
+            clearAllTimers();
+            reflexData.playerIndex = 0;
+            reflexData.roundTimes = [];
+            document.getElementById('reflexResultsBox').classList.add('hidden');
+            showScreen('reflexGameScreen');
+            prepareReflexPlayerTurn();
+        }
+
+        function prepareReflexPlayerTurn() {
+            const currentPlayer = players[reflexData.playerIndex];
+            if (!currentPlayer) return;
+
+            reflexData.state = 'waiting';
+            document.getElementById('reflexTurnBadge').textContent = `دور: ${currentPlayer.name} (${reflexData.playerIndex + 1}/${players.length})`;
+
+            const pad = document.getElementById('reflexPad');
+            pad.style.background = 'rgba(244, 63, 94, 0.22)';
+            pad.style.borderColor = 'rgba(251, 113, 133, 0.55)';
+            document.getElementById('reflexIcon').textContent = '🛑';
+            document.getElementById('reflexTitle').textContent = `انتظر يا ${currentPlayer.name}...`;
+            document.getElementById('reflexDesc').textContent = 'لا تضغط حتى يتحول اللون للأخضر!';
+
+            const delay = 1400 + Math.floor(Math.random() * 2400);
+            reflexData.timeout = setTimeout(() => {
+                reflexData.state = 'go';
+                reflexData.startTime = performance.now();
+                playSound('tick');
+                pad.style.background = 'rgba(16, 185, 129, 0.35)';
+                pad.style.borderColor = '#34d399';
+                document.getElementById('reflexIcon').textContent = '⚡';
+                document.getElementById('reflexTitle').textContent = 'اضغط الآن!';
+                document.getElementById('reflexDesc').textContent = 'بأسرع ما يمكن!';
+            }, delay);
+        }
+
+        function handleReflexTap() {
+            const currentPlayer = players[reflexData.playerIndex];
+            if (!currentPlayer) return;
+
+            if (reflexData.state === 'waiting') {
+                clearTimeout(reflexData.timeout);
+                playSound('boom');
+                reflexData.state = 'done';
+                reflexData.roundTimes.push({ name: currentPlayer.name, early: true, ms: 99999 });
+                showToast(`ضغط مبكر من ${currentPlayer.name}!`, '⚠️');
+                advanceReflexTurn();
+            } else if (reflexData.state === 'go') {
+                const ms = Math.max(1, Math.round(performance.now() - reflexData.startTime));
+                playSound('success');
+                reflexData.state = 'done';
+                reflexData.roundTimes.push({ name: currentPlayer.name, early: false, ms });
+                showToast(`${currentPlayer.name}: ${ms} ms`, '⚡');
+                advanceReflexTurn();
+            }
+        }
+
+        function advanceReflexTurn() {
+            reflexData.playerIndex++;
+            if (reflexData.playerIndex < players.length) {
+                clearTimeout(reflexData.nextTurnTimeout);
+                reflexData.nextTurnTimeout = setTimeout(prepareReflexPlayerTurn, 550);
+            } else {
+                showReflexWinner();
+            }
+        }
+
+        function showReflexWinner() {
+            const valid = reflexData.roundTimes.filter(r => !r.early).sort((a, b) => a.ms - b.ms);
+            const listEl = document.getElementById('reflexResultsList');
+            listEl.innerHTML = '';
+
+            if (valid.length > 0) {
+                const winner = valid[0];
+                addScoreToPlayer(winner.name, 1);
+                const winLine = document.createElement('div');
+                winLine.className = 'p-2 rounded-lg text-emerald-200 font-black';
+                winLine.style.background = 'rgba(16, 185, 129, 0.16)';
+                winLine.textContent = `🏆 الفائز: ${winner.name} (${winner.ms} ms) — +1 نقطة`;
+                listEl.appendChild(winLine);
+            }
+
+            reflexData.roundTimes.forEach(r => {
+                const row = document.createElement('div');
+                row.className = 'flex items-center justify-between text-slate-300 px-2 py-1';
+                const s1 = document.createElement('span');
+                s1.textContent = r.name;
+                const s2 = document.createElement('span');
+                s2.textContent = r.early ? 'ضغط مبكر ❌' : `${r.ms} ms`;
+                row.appendChild(s1);
+                row.appendChild(s2);
+                listEl.appendChild(row);
+            });
+
+            document.getElementById('reflexResultsBox').classList.remove('hidden');
+        }
+
+        /* =========================================================
+           6. لعبة القنبلة الموقوتة
+           ========================================================= */
+        function startBombGame() {
+            playSound('click');
+            if (!Array.isArray(players) || players.length < 3) {
+                showToast('لعبة القنبلة الموقوتة تحتاج 3 لاعبين على الأقل', '💣');
+                return;
+            }
+            clearAllTimers();
+            bombRoundAwarded = false;
+            bombData.passes = 0;
+            bombData.durationMs = 15000 + Math.floor(Math.random() * 11000);
+            bombData.startedAt = performance.now();
+
+            const prompt = pickNonRepeating(BOMB_PROMPTS, bombData.usedPrompts);
+            if (!prompt) return;
+            document.getElementById('bombPromptText').textContent = prompt;
+            document.getElementById('bombPassesCount').textContent = '0';
+            document.getElementById('bombStatusText').textContent = 'أجب ومرر الهاتف لمن بجانبك بسرعة!';
+            document.getElementById('bombEmoji').textContent = '💣';
+            document.getElementById('bombEmoji').classList.add('bomb-shake');
+            document.getElementById('bombPassBtn').classList.remove('hidden');
+            document.getElementById('bombExplodedBox').classList.add('hidden');
+
+            showScreen('bombGameScreen');
+            roundSessionActive = true;
+
+            bombData.tickInterval = setInterval(() => {
+                if (!roundSessionActive) return;
+                const elapsed = performance.now() - bombData.startedAt;
+                const remaining = bombData.durationMs - elapsed;
+                if (remaining <= 4500 && remaining > 0) {
+                    playSound('tick');
+                }
+                if (remaining <= 0) {
+                    explodeBomb();
+                }
+            }, 650);
+
+            bombData.explodeTimeout = setTimeout(() => {
+                if (roundSessionActive) explodeBomb();
+            }, bombData.durationMs);
+        }
+
+        function passBombToNext() {
+            if (!roundSessionActive) return;
+            playSound('click');
+            bombData.passes++;
+            document.getElementById('bombPassesCount').textContent = `${bombData.passes}`;
+            document.getElementById('bombStatusText').textContent = 'تم التمرير! أسرع قبل الانفجار!';
+        }
+
+        function explodeBomb() {
+            if (!roundSessionActive) return;
+            clearAllTimers();
+            playSound('boom');
+
+            document.getElementById('bombEmoji').textContent = '💥';
+            document.getElementById('bombEmoji').classList.remove('bomb-shake');
+            document.getElementById('bombStatusText').textContent = 'انفجرت القنبلة!';
+            document.getElementById('bombPassBtn').classList.add('hidden');
+
+            const loserBtns = document.getElementById('bombLoserButtons');
+            loserBtns.innerHTML = '';
+
+            players.forEach(p => {
+                const btn = document.createElement('button');
+                btn.className = 'btn-3d bg-slate-800 border py-2-5 px-3 rounded-xl text-xs font-extrabold text-white';
+                btn.textContent = `انفجرت في ${p.name}`;
+                btn.onclick = () => awardBombSurvivors(p.name);
+                loserBtns.appendChild(btn);
+            });
+
+            document.getElementById('bombExplodedBox').classList.remove('hidden');
+        }
+
+        function awardBombSurvivors(loserName) {
+            if (bombRoundAwarded) {
+                showToast('تم احتساب نقاط هذه الجولة بالفعل', 'ℹ️');
+                return;
+            }
+            bombRoundAwarded = true;
+            playSound('success');
+
+            let awardedCount = 0;
+            players.forEach(p => {
+                if (p.name !== loserName) {
+                    addScoreToPlayer(p.name, 1);
+                    awardedCount++;
+                }
+            });
+
+            showToast(`+1 نقطة لـ ${awardedCount} لاعبين نجوا من انفجار ${loserName}`, '🎉');
+        }
+
+        /* =========================================================
+           7. لعبة إنسان - نبات - حيوان - جماد - بلاد
+           ========================================================= */
+        function startCategoriesGame() {
+            playSound('click');
+            if (!Array.isArray(players) || players.length < 2) {
+                showToast('أضف لاعبين على الأقل أولاً', '⚠️');
+                return;
+            }
+            clearAllTimers();
+            const letter = pickNonRepeating(ARABIC_LETTERS, categoriesData.usedLetters);
+            if (!letter) return;
+            categoriesData.currentLetter = letter;
+            categoriesData.timeLeft = 45;
+            categoriesData.paused = false;
+
+            document.getElementById('categoriesLetterDisplay').textContent = letter;
+            document.getElementById('categoriesTimer').textContent = '45s';
+            renderCategoriesScoringRows();
+            showScreen('categoriesGameScreen');
+            roundSessionActive = true;
+
+            categoriesData.timer = setInterval(() => {
+                if (!roundSessionActive || categoriesData.paused) return;
+                categoriesData.timeLeft--;
+                document.getElementById('categoriesTimer').textContent = `${Math.max(0, categoriesData.timeLeft)}s`;
+                if (categoriesData.timeLeft <= 5 && categoriesData.timeLeft > 0) playSound('tick');
+                if (categoriesData.timeLeft <= 0) {
+                    finishCategoriesRound(true);
+                }
+            }, 1000);
+        }
+
+        function toggleCategoriesTimer() {
+            playSound('click');
+            categoriesData.paused = !categoriesData.paused;
+            showToast(categoriesData.paused ? 'تم إيقاف الوقت مؤقتاً' : 'تم استئناف الوقت', '⏱️');
+        }
+
+        function finishCategoriesRound(timeUp = false) {
+            clearInterval(categoriesData.timer);
+            categoriesData.timer = null;
+            roundSessionActive = false;
+            playSound(timeUp ? 'boom' : 'click');
+            if (timeUp) {
+                showToast('انتهى الوقت! أضف النقاط للإجابات الصحيحة', '⏰');
+            } else {
+                showToast('تم إنهاء جولة الحروف', '🔤');
+            }
+        }
+
+        function renderCategoriesScoringRows() {
+            const box = document.getElementById('categoriesPlayersScoring');
+            box.innerHTML = '';
+
+            players.forEach((p) => {
+                const row = document.createElement('div');
+                row.className = 'flex items-center justify-between px-3 py-2 rounded-xl bg-slate-900 border';
+
+                const nameSpan = document.createElement('span');
+                nameSpan.className = 'text-sm font-bold text-white';
+                nameSpan.textContent = p.name;
+
+                const btn = document.createElement('button');
+                btn.className = 'btn-3d bg-emerald-600 px-3 py-1-5 rounded-xl text-xs font-extrabold';
+                btn.textContent = '+1 إجابة صح';
+                btn.onclick = () => {
+                    playSound('success');
+                    addScoreToPlayer(p.name, 1);
+                    showToast(`+1 نقطة لـ ${p.name}`, '✅');
+                };
+
+                row.appendChild(nameSpan);
+                row.appendChild(btn);
+                box.appendChild(row);
+            });
+        }
+
+        /* =========================================================
+           تشغيل التطبيق عند التحميل
+           ========================================================= */
+        window.addEventListener('DOMContentLoaded', () => {
+            try {
+                loadStateFromStorage();
+                updateSoundBtn();
+                renderPlayersSetupList();
+                showScreen('setupScreen');
+            } catch (e) {
+                console.error('خطأ أثناء تشغيل التطبيق:', e);
+                showScreen('setupScreen');
+            }
+        });
+    </script>
+</body>
+</html>
